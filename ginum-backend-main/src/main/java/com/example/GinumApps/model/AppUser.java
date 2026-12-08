@@ -31,6 +31,12 @@ public class AppUser {
     @JsonIgnore
     private Company company;
 
+    // Null for existing and newly created accounts means not individually suspended.
+    // Ordinary entity writes cannot change this administrator-controlled column.
+    @JsonIgnore
+    @Column(name = "system_admin_suspended", insertable = false, updatable = false)
+    private Boolean systemAdminSuspended;
+
     @Column(name = "failed_attempts")
     private Integer failedAttempts;
 

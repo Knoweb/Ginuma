@@ -1,4 +1,5 @@
 // src/routes/AppRouter.jsx
+import { lazy, Suspense } from "react";
 import {
   BrowserRouter as Router,
   Routes,
@@ -63,6 +64,9 @@ import RequestsPage from "../components/requests/RequestsPage";
 import VerifyEmailPage from "../pages/VerifyEmail/VerifyEmailPage";
 import ForgotPassword from "../pages/ForgotPassword/ForgotPassword";
 
+const AdminDashboardPreview = lazy(() =>
+  import("../system-admin/AdminDashboard")
+);
 function AppRouter() {
   return (
     <Router>
@@ -80,11 +84,23 @@ function AppRouter() {
         <Route path="/forgot-password" element={<PublicRoute><ForgotPassword /></PublicRoute>} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
 
+        {(import.meta.env.DEV || import.meta.env.VITE_ENABLE_SYSTEM_ADMIN_PREVIEW === "true") && (
+  <Route
+    path="/super-admin/preview"
+    element={
+      <PrivateRoute requiredRole="ROLE_SUPER_ADMIN">
+        <Suspense fallback={<div>Loading dashboard...</div>}>
+          <AdminDashboardPreview />
+        </Suspense>
+      </PrivateRoute>
+    }
+  />
+)}
         {/* Super Admin Routes */}
         <Route
           path="/super-admin"
           element={
-            <PrivateRoute>
+             <PrivateRoute requiredRole="ROLE_SUPER_ADMIN">
               <SuperAdminDashboard />
             </PrivateRoute>
           }

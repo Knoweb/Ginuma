@@ -1,0 +1,166 @@
+/* GINUM mobile navigation drawer. Import after all existing styles. */
+.ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-mobile-menu-toggle { display: none; }
+.ginum-system-admin .ginum-mobile-drawer:not([open]) { display: none; }
+
+.ginum-system-admin .ginum-mobile-drawer {
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(320px, calc(100% - 40px));
+  max-width: none;
+  height: 100vh;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  box-sizing: border-box;
+  overflow: hidden;
+  background: #15384d;
+  color: #fff;
+  box-shadow: 8px 0 32px rgba(15, 23, 42, .25);
+}
+.ginum-system-admin .ginum-mobile-drawer[open] { animation: ginum-drawer-enter .22s ease-out; }
+.ginum-system-admin .ginum-mobile-drawer::backdrop { background: rgba(15, 23, 42, .55); }
+@keyframes ginum-drawer-enter {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+.ginum-system-admin .ginum-mobile-drawer-inner {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  height: 100%;
+  min-height: 0;
+  padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+}
+.ginum-system-admin .ginum-mobile-drawer-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 16px;
+  border-bottom: 1px solid rgba(255,255,255,.16);
+  flex-shrink: 0;
+}
+.ginum-system-admin .ginum-mobile-drawer-heading h1 { margin: 0; font-size: 26px; letter-spacing: 1px; color: #fff; }
+.ginum-system-admin .ginum-mobile-drawer-heading p { margin: 5px 0 0; font-size: 12px; color: #c3dce7; }
+.ginum-system-admin .ginum-mobile-close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
+  padding: 0;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 8px;
+  background: rgba(255,255,255,.08);
+  color: #fff;
+  cursor: pointer;
+}
+.ginum-system-admin .ginum-mobile-nav {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  gap: 5px;
+  padding: 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.ginum-system-admin .ginum-mobile-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #e2edf2;
+  cursor: pointer;
+}
+.ginum-system-admin .ginum-mobile-nav-item > svg { flex-shrink: 0; }
+.ginum-system-admin .ginum-mobile-nav-item > span { min-width: 0; overflow-wrap: anywhere; }
+.ginum-system-admin .ginum-mobile-nav-item:hover, .ginum-system-admin .ginum-mobile-close:hover { background: rgba(255,255,255,.12); }
+.ginum-system-admin .ginum-mobile-nav-item.active { background: #16856b; color: #fff; font-weight: 600; }
+.ginum-system-admin .ginum-mobile-drawer-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 20px;
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255,255,255,.16);
+  font-size: 13px;
+  color: #fff;
+}
+.ginum-system-admin .ginum-mobile-drawer-footer > span { font-size: 11px; color: #c3dce7; }
+.ginum-system-admin .ginum-mobile-drawer button:focus-visible { outline: 2px solid #9ce5d2; outline-offset: -2px; }
+
+/* Mobile/tablet: desktop sidebar is replaced by a drawer, not a second row. */
+@media (max-width: 900px) {
+  .ginum-system-admin .admin-layout.adjustable-sidebar-layout { grid-template-columns: minmax(0, 1fr); }
+  .ginum-system-admin .adjustable-sidebar-layout > .sidebar { display: none; }
+  .ginum-system-admin .adjustable-sidebar-layout > .main-content { width: 100%; min-width: 0; max-width: 100%; margin: 0; }
+  .ginum-system-admin .adjustable-sidebar-layout .topbar {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    min-height: 64px;
+    box-sizing: border-box;
+  }
+  .ginum-system-admin .adjustable-sidebar-layout .topbar > h2 {
+    margin: 0;
+    min-width: 0;
+    font-size: clamp(15px, 3.8vw, 20px);
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+  }
+  .ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-mobile-menu-toggle {
+    display: inline-flex;
+    width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #fff;
+    color: #15384d;
+    cursor: pointer;
+  }
+  .ginum-system-admin .ginum-mobile-menu-toggle:focus-visible { outline: 2px solid #16856b; outline-offset: 2px; }
+  .ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-dashboard-demo-label {
+    display: table;
+    margin: 3px 0 0;
+    max-width: 100%;
+    white-space: normal;
+  }
+  .ginum-system-admin .adjustable-sidebar-layout .ginum-topbar-actions { margin: 0; gap: 0; }
+  /* Role remains visible in the drawer footer instead of crowding the mobile header. */
+  .ginum-system-admin .adjustable-sidebar-layout .topbar .admin-profile { display: none; }
+  .ginum-system-admin .adjustable-sidebar-layout .page-content { min-width: 0; max-width: 100%; padding: 14px; box-sizing: border-box; }
+  .ginum-system-admin .adjustable-sidebar-layout .page-content > :is(div, section) { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .ginum-system-admin .adjustable-sidebar-layout .page-content .content-card { min-width: 0; max-width: 100%; padding: 16px; box-sizing: border-box; overflow-x: auto; }
+  .ginum-system-admin .adjustable-sidebar-layout .request-toolbar { display: flex; flex-wrap: wrap; gap: 10px; }
+  .ginum-system-admin .adjustable-sidebar-layout .request-toolbar > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .ginum-system-admin .adjustable-sidebar-layout .search-box { flex: 1 1 200px; min-width: 0; max-width: 100%; }
+  .ginum-system-admin .adjustable-sidebar-layout .search-box input { min-width: 0; max-width: 100%; }
+  .ginum-system-admin .adjustable-sidebar-layout .table-wrapper { width: 100%; max-width: 100%; overflow-x: auto; }
+  .ginum-system-admin .adjustable-sidebar-layout .section-heading { flex-wrap: wrap; gap: 10px; }
+  .ginum-system-admin .adjustable-sidebar-layout .dashboard-request { flex-wrap: wrap; gap: 8px; }
+  .ginum-system-admin .adjustable-sidebar-layout .dashboard-request > div { min-width: 0; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ginum-system-admin .ginum-mobile-drawer[open] { animation: none; }
+}

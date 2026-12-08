@@ -1,6 +1,7 @@
 package com.example.GinumApps.filter;
 
 import com.example.GinumApps.util.JwtUtil;
+import com.example.GinumApps.service.CompanyRegistrationReviewService;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -20,8 +21,11 @@ public class JwtFilter extends OncePerRequestFilter {
 
     private final JwtUtil jwtUtil;
 
-    public JwtFilter(JwtUtil jwtUtil) {
+    private final CompanyRegistrationReviewService registrationReviewService;
+
+    public JwtFilter(JwtUtil jwtUtil, CompanyRegistrationReviewService registrationReviewService) {
         this.jwtUtil = jwtUtil;
+        this.registrationReviewService = registrationReviewService;
     }
 
     @Override
@@ -71,7 +75,8 @@ public class JwtFilter extends OncePerRequestFilter {
                 String username = jwtUtil.extractUsername(token);
                 String role = jwtUtil.extractRole(token);
 
-                if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+                if (username != null && role != null && SecurityContextHolder.getContext().getAuthentication() == null
+                        && registrationReviewService.allowsExistingToken(username)) {
                     UsernamePasswordAuthenticationToken authenticationToken =
                             new UsernamePasswordAuthenticationToken(
                                     username,

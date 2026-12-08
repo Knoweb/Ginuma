@@ -1,0 +1,572 @@
+/* Main Dashboard Layout */
+.ginum-system-admin .admin-layout {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+  background-color: #f4f6fa;
+}
+
+/* Sidebar */
+.ginum-system-admin .sidebar {
+  width: 250px;
+  flex-shrink: 0;
+  background-color: #15384d;
+  color: white;
+  padding: 24px 18px;
+}
+
+/* Brand */
+.ginum-system-admin .brand {
+  padding: 10px 12px 28px;
+  border-bottom: 1px solid #315568;
+  margin-bottom: 24px;
+}
+
+.ginum-system-admin .brand h1 {
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin: 0;
+  color: #ffffff;
+}
+
+.ginum-system-admin .brand p {
+  color: #a9c5d6;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+/* Navigation */
+.ginum-system-admin .navigation {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ginum-system-admin .nav-item {
+  width: 100%;
+  padding: 14px 16px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #dce9f0;
+  text-align: left;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.ginum-system-admin .nav-item:hover {
+  background-color: #244d63;
+  color: white;
+}
+
+.ginum-system-admin .nav-item.active {
+  background-color: #16856b;
+  color: white;
+  font-weight: 600;
+}
+
+/* Main Content */
+.ginum-system-admin .main-content {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Top Header */
+.ginum-system-admin .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 30px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ginum-system-admin .topbar h2 {
+  margin: 0;
+  font-size: 20px;
+  color: #15384d;
+}
+
+.ginum-system-admin .admin-profile {
+  background-color: #edf5f2;
+  color: #16856b;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Page Content */
+.ginum-system-admin .page-content {
+  padding: 30px;
+}
+
+.ginum-system-admin .page-content h1 {
+  margin: 0 0 8px;
+  font-size: 28px;
+  color: #15384d;
+}
+
+.ginum-system-admin .page-content p {
+  color: #64748b;
+  font-size: 14px;
+}
+
+/* Statistics Cards */
+.ginum-system-admin .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  margin: 28px 0;
+}
+
+.ginum-system-admin .stat-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.ginum-system-admin .stat-card h3 {
+  font-size: 14px;
+  font-weight: 500;
+  color: #64748b;
+  margin: 0 0 15px;
+}
+
+.ginum-system-admin .stat-card h2 {
+  font-size: 34px;
+  color: #15384d;
+  margin: 0;
+}
+
+/* Content Cards */
+.ginum-system-admin .content-card {
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 22px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.ginum-system-admin .content-card h2 {
+  font-size: 18px;
+  color: #15384d;
+  margin: 0 0 16px;
+}
+
+/* Keyboard Accessibility */
+.ginum-system-admin .nav-item:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Responsive Design */
+@media (max-width: 1100px) {
+  .ginum-system-admin .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .ginum-system-admin .admin-layout {
+    flex-direction: column;
+  }
+
+  .ginum-system-admin .sidebar {
+    width: 100%;
+  }
+
+  .ginum-system-admin .page-content {
+    padding: 20px;
+  }
+
+  .ginum-system-admin .topbar {
+    flex-wrap: wrap;
+    padding: 16px 20px;
+  }
+
+  .ginum-system-admin .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .ginum-system-admin .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sidebar icon alignment */
+.ginum-system-admin .nav-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ginum-system-admin .nav-item svg {
+  flex-shrink: 0;
+}
+
+.ginum-system-admin .nav-item span {
+  flex: 1;
+}
+
+/* Dashboard Statistics Improvements */
+
+.ginum-system-admin .stat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.ginum-system-admin .stat-header h3 {
+  margin: 0;
+}
+
+.ginum-system-admin .stat-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ginum-system-admin .stat-icon.blue {
+  background: #e8f0fe;
+  color: #2563eb;
+}
+
+.ginum-system-admin .stat-icon.green {
+  background: #e5f5ed;
+  color: #16856b;
+}
+
+.ginum-system-admin .stat-icon.orange {
+  background: #fff3e0;
+  color: #d97706;
+}
+
+.ginum-system-admin .stat-icon.purple {
+  background: #f1e8ff;
+  color: #7c3aed;
+}
+
+.ginum-system-admin .stat-description {
+  display: block;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #64748b;
+}
+
+.ginum-system-admin .stat-card {
+  transition: transform 0.2s ease,
+              box-shadow 0.2s ease;
+}
+
+.ginum-system-admin .stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Demo Request Management */
+
+.ginum-system-admin .request-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  margin: 25px 0;
+}
+
+.ginum-system-admin .request-toolbar {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 24px;
+}
+
+.ginum-system-admin .search-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 12px;
+  color: #64748b;
+  width: 340px;
+  max-width: 100%;
+}
+
+.ginum-system-admin .search-box input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-size: 14px;
+}
+
+.ginum-system-admin .search-box:focus-within {
+  border-color: #16856b;
+}
+
+.ginum-system-admin .request-toolbar select {
+  padding: 12px 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  background: white;
+  color: #15384d;
+}
+
+.ginum-system-admin .table-wrapper {
+  overflow-x: auto;
+}
+
+.ginum-system-admin .request-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  text-align: left;
+}
+
+.ginum-system-admin .request-table th {
+  background: #f4f6fa;
+  color: #475569;
+  padding: 16px;
+  white-space: nowrap;
+}
+
+.ginum-system-admin .request-table td {
+  padding: 16px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ginum-system-admin .request-table tbody tr:hover {
+  background: #f8fafc;
+}
+
+.ginum-system-admin .status-badge {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ginum-system-admin .status-badge.pending {
+  background: #fff3e0;
+  color: #b45309;
+}
+
+.ginum-system-admin .status-badge.approved {
+  background: #e5f5ed;
+  color: #16856b;
+}
+
+.ginum-system-admin .status-badge.rejected {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.ginum-system-admin .request-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ginum-system-admin .approve-btn,
+.ginum-system-admin .reject-btn,
+.ginum-system-admin .cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ginum-system-admin .approve-btn {
+  background: #16856b;
+  color: white;
+}
+
+.ginum-system-admin .reject-btn {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.ginum-system-admin .cancel-btn {
+  background: #e2e8f0;
+  color: #475569;
+}
+
+.ginum-system-admin .request-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ginum-system-admin .rejection-form {
+  margin-top: 24px;
+  padding: 20px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.ginum-system-admin .rejection-form h3 {
+  margin-top: 0;
+  color: #15384d;
+}
+
+.ginum-system-admin .rejection-form textarea {
+  width: 100%;
+  min-height: 100px;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  resize: vertical;
+}
+
+@media (max-width: 600px) {
+  .ginum-system-admin .request-stats {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Dashboard Requests and Activities */
+
+.ginum-system-admin .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.ginum-system-admin .section-heading h2 {
+  margin: 0;
+}
+
+.ginum-system-admin .dashboard-request {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 16px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.ginum-system-admin .dashboard-request:last-child {
+  border-bottom: none;
+}
+
+.ginum-system-admin .dashboard-request strong {
+  font-size: 14px;
+  color: #15384d;
+}
+
+.ginum-system-admin .dashboard-request p {
+  margin: 6px 0;
+  font-size: 13px;
+  color: #64748b;
+}
+
+.ginum-system-admin .dashboard-request small {
+  font-size: 12px;
+  color: #64748b;
+}
+
+/* Company Management Styles */
+
+.ginum-system-admin .edit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 6px;
+  background: #e8f0fe;
+  color: #2563eb;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.ginum-system-admin .status-badge.active {
+  background: #e5f5ed;
+  color: #16856b;
+}
+
+.ginum-system-admin .status-badge.suspended {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.ginum-system-admin .company-edit-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.ginum-system-admin .company-edit-grid label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #15384d;
+}
+
+.ginum-system-admin .company-edit-grid input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: white;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.ginum-system-admin .company-edit-grid input:focus {
+  outline: 2px solid #16856b;
+  outline-offset: 1px;
+}
+
+@media (max-width: 768px) {
+  .ginum-system-admin .company-edit-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Company Activity Status */
+
+.ginum-system-admin .status-badge.updated {
+  background: #e8f0fe;
+  color: #2563eb;
+}
+
+.ginum-system-admin .status-badge.activated {
+  background: #e5f5ed;
+  color: #16856b;
+}
+
+.ginum-system-admin .status-badge.suspended {
+  background: #fee2e2;
+  color: #dc2626;
+}

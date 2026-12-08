@@ -1,0 +1,56 @@
+/* Dashboard only: responsive two-column pending request panels. */
+.ginum-system-admin .page-content[data-page="Dashboard"] .ginum-dashboard-request-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  align-items: stretch;
+  gap: 20px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 20px;
+}
+
+.ginum-system-admin .ginum-dashboard-request-grid > .content-card {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+}
+
+.ginum-system-admin .ginum-dashboard-request-grid .section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ginum-system-admin .ginum-dashboard-request-grid .section-heading h2 {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.ginum-system-admin .ginum-dashboard-request-grid .section-heading button {
+  flex: 0 0 auto;
+  max-width: 100%;
+  white-space: normal;
+}
+
+.ginum-system-admin .ginum-dashboard-request-grid .dashboard-request {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.ginum-system-admin .ginum-dashboard-request-grid .dashboard-request > div {
+  flex: 1 1 130px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ginum-system-admin .ginum-dashboard-request-grid .dashboard-request > .status-badge {
+  flex: 0 0 auto;
+}

@@ -1,0 +1,33 @@
+/* Isolated System Admin Styles */
+
+.ginum-system-admin,
+.ginum-system-admin *,
+.ginum-system-admin *::before,
+.ginum-system-admin *::after {
+  box-sizing: border-box;
+}
+
+.ginum-system-admin {
+  font-family: var(--font-body, Arial, sans-serif);
+  color: #1e293b;
+  background-color: #f4f6fa;
+  font-synthesis: none;
+  margin: 0;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.ginum-system-admin button,
+.ginum-system-admin input,
+.ginum-system-admin select,
+.ginum-system-admin textarea {
+  font-family: inherit;
+}
+.ginum-system-admin h1,
+.ginum-system-admin h2,
+.ginum-system-admin h3,
+.ginum-system-admin h4,
+.ginum-system-admin h5,
+.ginum-system-admin h6 {
+  font-family: var(--font-heading, Georgia, serif);
+}

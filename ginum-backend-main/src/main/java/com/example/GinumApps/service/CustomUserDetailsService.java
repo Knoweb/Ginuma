@@ -22,8 +22,10 @@ public class CustomUserDetailsService implements UserDetailsService {
     private final AdminRepository adminRepository;
     private final CompanyRepository companyRepository;
     private final AppUserRepository userRepository;
+    private final CompanyRegistrationReviewService registrationReviewService;
 
     @Override
+    @org.springframework.transaction.annotation.Transactional(readOnly = true)
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         if (email == null || email.trim().isEmpty()) {
             throw new UsernameNotFoundException("Email cannot be empty");
@@ -58,6 +60,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .username(company.getEmail())
                 .password(company.getPassword())
                 .roles(company.getRole().replace("ROLE_", ""))
+                .disabled(!registrationReviewService.allowsCompanyAccess(company.getCompanyId()))
                 .build();
     }
 
@@ -66,6 +69,7 @@ public class CustomUserDetailsService implements UserDetailsService {
                 .username(user.getEmail())
                 .password(user.getPassword())
                 .roles(user.getRole() != null ? user.getRole().replace("ROLE_", "") : "USER")
+                .disabled(!registrationReviewService.allowsUserAccess(user))
                 .build();
     }
 }

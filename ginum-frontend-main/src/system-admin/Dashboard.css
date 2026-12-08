@@ -1,0 +1,90 @@
+/* GINUM compact dashboard metrics. Scoped to the Dashboard only. */
+.ginum-system-admin .ginum-stat-badges {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.ginum-system-admin .ginum-stat-badges .ginum-stat-badge {
+  --metric-color: #15384d;
+  --metric-bg: #eef2f6;
+  --metric-border: #dce4eb;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  min-height: 42px;
+  padding: 7px 12px;
+  border: 1px solid var(--metric-border);
+  border-radius: 999px;
+  background: var(--metric-bg);
+  color: var(--metric-color);
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.ginum-system-admin .ginum-stat-badges .ginum-stat-badge--blue {
+  --metric-color: #1e40af;
+  --metric-bg: #eff6ff;
+  --metric-border: #dbeafe;
+}
+.ginum-system-admin .ginum-stat-badges .ginum-stat-badge--green {
+  --metric-color: #11624e;
+  --metric-bg: #eaf7f1;
+  --metric-border: #cce9dd;
+}
+.ginum-system-admin .ginum-stat-badges .ginum-stat-badge--orange {
+  --metric-color: #92400e;
+  --metric-bg: #fff7e8;
+  --metric-border: #fce4b8;
+}
+.ginum-system-admin .ginum-stat-badges .ginum-stat-badge--purple {
+  --metric-color: #5b21b6;
+  --metric-bg: #f5efff;
+  --metric-border: #e9ddfd;
+}
+.ginum-system-admin .ginum-stat-badge > svg { flex: 0 0 auto; }
+.ginum-system-admin .ginum-stat-badge-label { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.ginum-system-admin .ginum-stat-badge-value {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  min-width: 25px;
+  min-height: 25px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--metric-color);
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  box-sizing: border-box;
+}
+
+/* Keep the prototype disclosure without the large welcome section. */
+.ginum-system-admin .topbar .ginum-dashboard-demo-label {
+  display: inline-block;
+  margin-left: 12px;
+  padding: 3px 8px;
+  border-radius: 5px;
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 500;
+  vertical-align: middle;
+}
+
+@media (max-width: 640px) {
+  .ginum-system-admin .ginum-stat-badges { gap: 8px; margin-bottom: 16px; }
+  .ginum-system-admin .ginum-stat-badges .ginum-stat-badge { font-size: 12px; padding: 6px 10px; }
+  .ginum-system-admin .topbar .ginum-dashboard-demo-label { margin-left: 0; display: table; margin-top: 4px; }
+}
