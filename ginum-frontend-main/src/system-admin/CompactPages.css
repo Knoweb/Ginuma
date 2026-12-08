@@ -1,0 +1,201 @@
+/* Compact management pages. Import after App.css, Sidebar.css and Dashboard.css.
+   This is presentation only: existing data, handlers and forms are unchanged. */
+
+/* Remove only the leading title and its two introductory paragraphs.
+   The topbar already displays the page title and sample-data notice. */
+.ginum-system-admin .ginum-compact-module > h1:first-child,
+.ginum-system-admin .ginum-compact-module > h1:first-child + p,
+.ginum-system-admin .ginum-compact-module > h1:first-child + p + p,
+.ginum-system-admin .ginum-compact-module > :is(div, section) > h1:first-child,
+.ginum-system-admin .ginum-compact-module > :is(div, section) > h1:first-child + p,
+.ginum-system-admin .ginum-compact-module > :is(div, section) > h1:first-child + p + p {
+  display: none;
+}
+
+/* Support both existing statistics container classes, and direct card groups.
+   Scope to management pages so the Dashboard's own badges stay unchanged. */
+.ginum-system-admin .ginum-compact-module :is(.request-stats, .stats-grid), .ginum-system-admin .ginum-compact-module > :is(div, section):has(> .stat-card), .ginum-system-admin .ginum-compact-module > :is(div, section) > :is(div, section):has(> .stat-card) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  min-width: 0;
+  margin: 0 0 20px;
+  padding: 0;
+}
+
+.ginum-system-admin .ginum-compact-module .stat-card {
+  --compact-fg: #1e40af;
+  --compact-bg: #eff6ff;
+  --compact-border: #dbeafe;
+  display: inline-flex;
+  flex: 0 1 auto;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  box-sizing: border-box;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  min-height: 42px;
+  padding: 7px 12px;
+  margin: 0;
+  border: 1px solid var(--compact-border);
+  border-radius: 999px;
+  background: var(--compact-bg);
+  color: var(--compact-fg);
+  box-shadow: none;
+}
+
+/* Active/approved: green. Inactive/rejected/suspended: red. */
+.ginum-system-admin .ginum-compact-module .stat-card:nth-child(2),
+.ginum-system-admin .ginum-compact-module[data-page="Notifications"] .stat-card:nth-child(3) {
+  --compact-fg: #11624e;
+  --compact-bg: #eaf7f1;
+  --compact-border: #cce9dd;
+}
+.ginum-system-admin .ginum-compact-module .stat-card:nth-child(3),
+.ginum-system-admin .ginum-compact-module[data-page="Subscriptions"] .stat-card:nth-child(4) {
+  --compact-fg: #b91c1c;
+  --compact-bg: #feecec;
+  --compact-border: #fecaca;
+}
+/* Pending/expired/unread: amber. */
+.ginum-system-admin .ginum-compact-module[data-page="Demo Requests"] .stat-card:nth-child(1),
+.ginum-system-admin .ginum-compact-module[data-page="Company Requests"] .stat-card:nth-child(1),
+.ginum-system-admin .ginum-compact-module[data-page="Subscriptions"] .stat-card:nth-child(3),
+.ginum-system-admin .ginum-compact-module[data-page="Notifications"] .stat-card:nth-child(2) {
+  --compact-fg: #92400e;
+  --compact-bg: #fff7e8;
+  --compact-border: #fce4b8;
+}
+/* Activity counters are informational, not error statuses. */
+.ginum-system-admin .ginum-compact-module[data-page="System Activities"] .stat-card:nth-child(3) {
+  --compact-fg: #5b21b6;
+  --compact-bg: #f5efff;
+  --compact-border: #e9ddfd;
+}
+.ginum-system-admin .ginum-compact-module[data-page="System Activities"] .stat-card:nth-child(4) {
+  --compact-fg: #155e75;
+  --compact-bg: #ecfeff;
+  --compact-border: #c5eaf1;
+}
+
+.ginum-system-admin .ginum-compact-module .stat-card > h3 {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--compact-fg);
+  overflow-wrap: anywhere;
+}
+.ginum-system-admin .ginum-compact-module .stat-card > h2 {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  box-sizing: border-box;
+  min-width: 25px;
+  min-height: 25px;
+  margin: 0;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--compact-fg);
+  font-size: 15px;
+  line-height: 1.2;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Shared header: icon-only notifications, available on every page. */
+.ginum-system-admin .adjustable-sidebar-layout .topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.ginum-system-admin .adjustable-sidebar-layout .topbar > h2 { min-width: 0; }
+.ginum-system-admin .ginum-topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  gap: 14px;
+  margin-left: auto;
+  max-width: 100%;
+}
+.ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-topbar-notifications {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  color: #15384d;
+  background: transparent;
+  cursor: pointer;
+  overflow: visible;
+}
+.ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-topbar-notifications:hover,
+.ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-topbar-notifications.is-active {
+  background: #eaf7f1;
+  color: #11624e;
+}
+.ginum-system-admin .ginum-topbar-notifications:focus-visible {
+  outline: 2px solid #16856b;
+  outline-offset: 2px;
+}
+.ginum-system-admin .ginum-topbar-notifications .ginum-notification-icon {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  overflow: visible;
+}
+.ginum-system-admin .ginum-topbar-notifications .ginum-notification-icon > svg { display: block; }
+.ginum-system-admin .ginum-topbar-notifications .ginum-notification-count {
+  position: absolute;
+  top: -7px;
+  right: -8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  min-width: 19px;
+  width: auto;
+  height: 19px;
+  margin: 0;
+  padding: 0 4px;
+  border: 2px solid #fff;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 10px;
+  line-height: 1;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+@media (max-width: 640px) {
+  .ginum-system-admin .ginum-compact-module :is(.request-stats, .stats-grid) { gap: 8px; margin-bottom: 16px; }
+  .ginum-system-admin .ginum-compact-module .stat-card { padding: 6px 10px; }
+  .ginum-system-admin .ginum-compact-module .stat-card > h3 { font-size: 12px; }
+}

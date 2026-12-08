@@ -1,5 +1,7 @@
 package com.example.GinumApps.config;
 
+import com.example.GinumApps.repository.AdminRepository;
+import org.springframework.security.authorization.AuthorizationDecision;
 import com.example.GinumApps.filter.JwtFilter;
 import jakarta.servlet.DispatcherType;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +29,7 @@ import java.util.List;
 public class SecurityConfig {
 
     private final JwtFilter jwtFilter;
+    private final AdminRepository adminRepository;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -80,6 +83,29 @@ public class SecurityConfig {
                         .requestMatchers(HttpMethod.POST, "/api/demo/excel-phase2/company/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/api/demo/excel-fix-visibility/company/**").permitAll()
 
+// System Admin endpoints
+.requestMatchers("/api/system-admin", "/api/system-admin/**")
+.access((authentication, context) -> {
+    var current = authentication.get();
+
+    String header = context.getRequest()
+            .getHeader("Authorization");
+
+    boolean allowed = header != null
+            && header.startsWith("Bearer ")
+            && current != null
+            && current.isAuthenticated()
+            && current.getAuthorities().stream()
+                .anyMatch(authority ->
+                    "ROLE_SUPER_ADMIN".equals(authority.getAuthority()))
+            && adminRepository.findByEmail(current.getName())
+                .filter(admin ->
+                    "SUPER_ADMIN".equals(admin.getRole())
+                    || "ROLE_SUPER_ADMIN".equals(admin.getRole()))
+                .isPresent();
+
+    return new AuthorizationDecision(allowed);
+})
 
 
                         // All other endpoints need login

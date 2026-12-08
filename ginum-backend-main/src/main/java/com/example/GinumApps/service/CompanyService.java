@@ -37,6 +37,7 @@ public class CompanyService {
     private final AccountService accountService;
     private final EmailService emailService;
     private final RoleService roleService;
+    private final CompanyRegistrationReviewService registrationReviewService;
 
     @Transactional
     public Company registerCompany(CompanyRegistrationDto dto) {
@@ -107,6 +108,7 @@ public class CompanyService {
         }
 
         Company savedCompany = companyRepository.save(company);
+        registrationReviewService.recordNewRegistration(savedCompany);
 
         // Create default roles for company
         try {

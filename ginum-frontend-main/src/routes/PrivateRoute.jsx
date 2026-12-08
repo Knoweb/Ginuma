@@ -2,7 +2,7 @@ import React from "react";
 import { Navigate, Outlet } from "react-router-dom";
 
 // PrivateRoute component to protect authenticated routes
-const PrivateRoute = ({ children }) => {
+const PrivateRoute = ({ children, requiredRole }) => {
   // Check if the user is authenticated via isLoggedIn cookie
   const getCookie = (name) => {
     const value = `; ${document.cookie}`;
@@ -18,7 +18,14 @@ const PrivateRoute = ({ children }) => {
     return <Navigate to="/login" />;
   }
 
-  return children ? children : <Outlet />;
+
+  const role = sessionStorage.getItem("role");
+
+if (requiredRole && role !== requiredRole) {
+    return <Navigate to={role === "EMPLOYEE" ? "/pos" : "/dashboard"} replace />;
+}
+
+return children ? children : <Outlet />;
 };
 
 export default PrivateRoute;

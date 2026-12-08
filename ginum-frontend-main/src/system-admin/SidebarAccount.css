@@ -1,0 +1,72 @@
+/* Account footer shared by the desktop sidebar and mobile drawer. */
+.ginum-system-admin .adjustable-sidebar-layout > .sidebar .navigation {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+.ginum-system-admin .ginum-sidebar-account {
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  margin-top: auto;
+  padding: 12px 0 0;
+  border-top: 1px solid rgba(255,255,255,.18);
+  box-sizing: border-box;
+  color: #e5eff4;
+}
+.ginum-system-admin .ginum-mobile-drawer-inner > .ginum-sidebar-account {
+  padding: 12px 16px;
+}
+.ginum-system-admin .ginum-account-role {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 0 8px 5px;
+  overflow-wrap: anywhere;
+}
+.ginum-system-admin .ginum-account-role > span,
+.ginum-system-admin .ginum-account-note {
+  color: #bbd4df;
+  font-size: 11px;
+  line-height: 1.4;
+}
+.ginum-system-admin .ginum-account-role > strong {
+  font-size: 13px;
+  color: #fff;
+  line-height: 1.4;
+}
+.ginum-system-admin .ginum-sidebar-account .ginum-account-action {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px;
+  box-sizing: border-box;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #e5eff4;
+  text-align: left;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.ginum-system-admin .ginum-sidebar-account .ginum-account-action > svg { flex-shrink: 0; }
+.ginum-system-admin .ginum-sidebar-account .ginum-account-action > span { min-width: 0; overflow-wrap: anywhere; }
+.ginum-system-admin .ginum-sidebar-account .ginum-account-action:hover { background: rgba(255,255,255,.10); }
+.ginum-system-admin .ginum-sidebar-account .ginum-account-action:focus-visible { outline: 2px solid #9ce5d2; outline-offset: -2px; }
+.ginum-system-admin .ginum-account-note { padding: 4px 8px 0; }
+.ginum-system-admin .adjustable-sidebar-layout.sidebar-collapsed .ginum-account-action { justify-content: center; padding: 8px 4px; }
+.ginum-system-admin .ginum-mobile-drawer .ginum-account-action { min-height: 44px; }
+/* On short viewports, allow all sidebar content to remain reachable. */
+@media (min-width: 901px) and (max-height: 520px) {
+  .ginum-system-admin .adjustable-sidebar-layout > .sidebar { overflow-y: auto; }
+  .ginum-system-admin .adjustable-sidebar-layout > .sidebar .navigation { flex: 0 0 auto; overflow: visible; }
+}
+@media (max-height: 420px) {
+  .ginum-system-admin .ginum-mobile-drawer-inner { overflow-y: auto; }
+  .ginum-system-admin .ginum-mobile-nav { flex: 0 0 auto; overflow: visible; }
+}
