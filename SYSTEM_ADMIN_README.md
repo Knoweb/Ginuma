@@ -85,3 +85,36 @@ full regression testing require further review.
 Administrator provisioning is restricted to authorized personnel.
 No public administrator registration is provided.
 
+
+## System Administrator Management
+
+A separate Manage Administrators page is available
+within the Administrator account section.
+
+### Features
+- Create authorized System Administrator accounts.
+- View registered administrators.
+- Prevent duplicate administrator and company emails.
+- Verify the current administrator password.
+- Enforce secure password requirements.
+- Store passwords using BCrypt hashing.
+- Restrict administrator creation permissions.
+
+### Backend APIs
+GET /api/system-admin/administrators/access
+GET /api/system-admin/administrators
+POST /api/system-admin/administrators
+
+### Configuration
+APP_SYSTEM_ADMIN_PROVISIONING_ALLOWED_EMAILS
+
+Configure this variable with approved administrator
+email addresses. Account provisioning is disabled
+by default.
+
+New administrators do not automatically receive
+administrator-creation permission.
+
+Production activation requires company approval,
+secure credential delivery and security review.
+
