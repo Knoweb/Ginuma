@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import api, { apiUrl } from '../utils/api';
+import ginumWhiteLogo from '../assets/branding/ginum-logo-white.svg';
+import ginumWhiteMark from '../assets/branding/ginum-mark-white.svg';
 
 import {
   LayoutDashboard,
@@ -29,6 +31,7 @@ import './RequestGrid.css';
 import './MobileSidebar.css';
 import './SidebarAccount.css';
 import './ChangePassword.css';
+import './BrandIdentity.css';
 import ChangePassword from './components/ChangePassword';
 import ActivityChart from './components/ActivityChart';
 import DemoRequests from './pages/DemoRequests';
@@ -974,7 +977,11 @@ function App() {
           </button>
         </div>
         <div className="brand">
-          <h1>{sidebarCollapsed ? 'G' : 'GINUM'}</h1>
+          <img
+            className="ginum-admin-brand-logo"
+            src={sidebarCollapsed ? ginumWhiteMark : ginumWhiteLogo}
+            alt="GINUM"
+          />
           {!sidebarCollapsed && <p>System Admin Portal</p>}
         </div>
 
@@ -1039,7 +1046,7 @@ function App() {
         <div className="ginum-mobile-drawer-inner">
           <div className="ginum-mobile-drawer-heading">
             <div>
-              <h1>GINUM</h1>
+              <img className="ginum-admin-brand-logo" src={ginumWhiteLogo} alt="GINUM" />
               <p>System Admin Portal</p>
             </div>
             <button

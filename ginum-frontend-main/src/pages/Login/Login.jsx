@@ -5,6 +5,7 @@ import { FaEye, FaEyeSlash, FaShieldAlt, FaArrowRight, FaUser } from "react-icon
 import axios from "axios";
 import { apiUrl } from "../../utils/api";
 import BrandLogo from "../../components/common/BrandLogo";
+import ginumWhiteLogo from "../../assets/branding/ginum-logo-white.svg";
 import "./Login.css";
 
 /* ────────────────────────────────────────────
@@ -926,16 +927,20 @@ const SystemAdminLogin = () => {
       </aside>
 
       <main className="gl-right" style={{
-        background: "#143749",
+        background: "var(--ginum-navy, #1A335A)",
         color: "#fff",
         padding: "clamp(2rem, 5vw, 5rem)",
       }}>
         <div style={{ position: "relative", zIndex: 1, maxWidth: 500, margin: "auto" }}>
-          <FaShieldAlt size={48} color="#6ee7b7" aria-hidden="true" />
-          <h2 style={{ fontSize: "clamp(1.8rem, 3vw, 3rem)", margin: "1rem 0", color: "#fff" }}>
+          <img
+            src={ginumWhiteLogo}
+            alt="GINUM"
+            style={{ display: "block", width: "min(100%, 300px)", height: "auto", marginBottom: "1.5rem" }}
+          />
+          <h2 style={{ fontFamily: "var(--font-heading, Arvo, Georgia, serif)", fontSize: "clamp(1.8rem, 3vw, 3rem)", margin: "1rem 0", color: "#fff" }}>
             GINUM System Administration
           </h2>
-          <p style={{ color: "#cfe2eb", lineHeight: 1.6 }}>
+          <p style={{ color: "var(--ginum-light-blue-soft, #C2E2F7)", lineHeight: 1.6 }}>
             Manage company registrations, demo requests, users, inventory and subscriptions from one workspace.
           </p>
         </div>

@@ -1,0 +1,106 @@
+/* GINUM brand identity: isolated System Admin presentation only.
+   Reuse the existing app-wide brand tokens; preserve semantic status colors. */
+.ginum-system-admin {
+  --admin-navy: var(--ginum-navy, #1A335A);
+  --admin-navy-hover: var(--ginum-navy-light, #24467D);
+  --admin-light-blue: var(--ginum-light-blue, #90C8EC);
+  --admin-blue-tint: var(--ginum-light-blue-tint, #F0F7FC);
+  --admin-white: var(--ginum-white, #FFFFFF);
+  font-family: var(--font-body, Helvetica, Arial, sans-serif);
+}
+.ginum-system-admin .sidebar,
+.ginum-system-admin .ginum-mobile-drawer {
+  background-color: var(--admin-navy);
+  color: var(--admin-white);
+}
+.ginum-system-admin .brand {
+  border-bottom-color: rgba(255,255,255,.20);
+}
+.ginum-system-admin .ginum-admin-brand-logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: auto;
+  object-fit: contain;
+  margin: 8px 0 12px;
+}
+.ginum-system-admin .adjustable-sidebar-layout.sidebar-collapsed .ginum-admin-brand-logo {
+  width: 36px;
+  max-width: 100%;
+  margin: 8px auto;
+}
+.ginum-system-admin .ginum-mobile-drawer-heading > div { min-width: 0; flex: 1 1 auto; }
+.ginum-system-admin .ginum-mobile-drawer-heading .ginum-admin-brand-logo { max-width: 200px; }
+.ginum-system-admin .brand p,
+.ginum-system-admin .ginum-mobile-drawer-heading p,
+.ginum-system-admin .ginum-account-role > span,
+.ginum-system-admin .ginum-account-note {
+  color: var(--ginum-light-blue-soft, #C2E2F7);
+}
+.ginum-system-admin .nav-item:hover,
+.ginum-system-admin .ginum-mobile-nav-item:hover {
+  background-color: var(--admin-navy-hover);
+  color: var(--admin-white);
+}
+.ginum-system-admin .nav-item.active,
+.ginum-system-admin .ginum-mobile-nav-item.active {
+  background-color: var(--admin-light-blue);
+  color: var(--admin-navy);
+  font-weight: 600;
+}
+.ginum-system-admin .nav-item:focus-visible,
+.ginum-system-admin .adjustable-sidebar-layout .sidebar-toggle:focus-visible,
+.ginum-system-admin .adjustable-sidebar-layout .sidebar-resize-handle:focus-visible,
+.ginum-system-admin .ginum-sidebar-account .ginum-account-action:focus-visible,
+.ginum-system-admin .ginum-mobile-drawer button:focus-visible {
+  outline-color: var(--admin-light-blue);
+}
+.ginum-system-admin .nav-item.active:focus-visible,
+.ginum-system-admin .ginum-mobile-nav-item.active:focus-visible {
+  outline: 2px solid var(--admin-white);
+  outline-offset: 2px;
+}
+.ginum-system-admin .adjustable-sidebar-layout .sidebar-resize-handle:hover,
+.ginum-system-admin .adjustable-sidebar-layout .sidebar-resize-handle:active {
+  background: rgba(144,200,236,.28);
+}
+.ginum-system-admin .topbar h2,
+.ginum-system-admin .page-content h1,
+.ginum-system-admin .content-card h2,
+.ginum-system-admin .stat-card h2,
+.ginum-system-admin .dashboard-request strong,
+.ginum-system-admin .request-toolbar select,
+.ginum-system-admin .rejection-form h3,
+.ginum-system-admin .company-edit-grid label,
+.ginum-system-admin .ginum-password-heading > svg,
+.ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-topbar-notifications,
+.ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-mobile-menu-toggle {
+  color: var(--admin-navy);
+}
+.ginum-system-admin .admin-profile,
+.ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-topbar-notifications:hover,
+.ginum-system-admin .adjustable-sidebar-layout .topbar .ginum-topbar-notifications.is-active {
+  background: var(--admin-blue-tint);
+  color: var(--admin-navy);
+}
+/* Navigation and save buttons are brand-colored, not approve/activate actions. */
+.ginum-system-admin .page-content[data-page="Dashboard"] .section-heading .approve-btn,
+.ginum-system-admin .ginum-compact-module[data-page="Notifications"] .approve-btn,
+.ginum-system-admin .ginum-password-submit {
+  background: var(--admin-navy);
+  color: var(--admin-white);
+}
+.ginum-system-admin .page-content[data-page="Dashboard"] .section-heading .approve-btn:not(:disabled):hover,
+.ginum-system-admin .ginum-compact-module[data-page="Notifications"] .approve-btn:not(:disabled):hover,
+.ginum-system-admin .ginum-password-submit:not(:disabled):hover {
+  background: var(--admin-navy-hover);
+}
+.ginum-system-admin .search-box:focus-within,
+.ginum-system-admin .ginum-password-field input:focus { border-color: var(--admin-navy); }
+.ginum-system-admin .company-edit-grid input:focus,
+.ginum-system-admin .ginum-password-field input:focus,
+.ginum-system-admin .ginum-password-actions button:focus-visible,
+.ginum-system-admin .ginum-topbar-notifications:focus-visible,
+.ginum-system-admin .ginum-mobile-menu-toggle:focus-visible {
+  outline-color: var(--admin-navy);
+}

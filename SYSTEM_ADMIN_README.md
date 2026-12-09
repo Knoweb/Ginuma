@@ -45,3 +45,43 @@ Enable these settings only in an approved environment.
 ## Deployment
 Requires code review, database backup, staging tests
 and approval from the project supervisor.
+
+## Dedicated System Admin Portal and Branding
+
+### Access URLs
+- User login: /login
+- System Admin login: /login?portal=admin
+- System Admin Dashboard: /super-admin/dashboard
+- Legacy dashboard: /super-admin/legacy-dashboard
+
+### Feature Configuration
+Backend:
+APP_SYSTEM_ADMIN_LOGIN_ENABLED=true
+
+Frontend build:
+VITE_ENABLE_SYSTEM_ADMIN_LOGIN=true
+VITE_ENABLE_SYSTEM_ADMIN_PREVIEW=true
+
+### Brand Identity
+- Dark Blue: #1A335A
+- Light Blue: #90C8EC
+- Black: #000000
+- White: #FFFFFF
+- Headings: Arvo
+- Body: Helvetica font stack
+- Existing official GINUM SVG logos
+
+### Verification
+- Existing and new administrator login tested.
+- Company login and administrator API restrictions tested.
+- Automated role security tests completed locally.
+- Frontend production build successful.
+- Desktop and mobile sidebar appearance checked.
+
+### Deployment
+Production activation requires advisor approval.
+Administrator MFA, rate limiting, tenant isolation and
+full regression testing require further review.
+Administrator provisioning is restricted to authorized personnel.
+No public administrator registration is provided.
+
