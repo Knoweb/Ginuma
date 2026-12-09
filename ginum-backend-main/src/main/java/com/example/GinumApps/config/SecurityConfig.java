@@ -55,6 +55,9 @@ public class SecurityConfig {
                         .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/error").permitAll()
 
+                        // The admin login authenticates credentials itself; only POST is public.
+                        .requestMatchers(HttpMethod.POST, "/api/auth/system-admin/login").permitAll()
+
                         // Public endpoints
                         .requestMatchers(
                                 "/api/auth/login",

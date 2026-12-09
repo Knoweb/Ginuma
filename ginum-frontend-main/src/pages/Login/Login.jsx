@@ -432,7 +432,7 @@ const FinanceShowcase = () => {
 /* ────────────────────────────────────────────
    MAIN LOGIN COMPONENT
 ──────────────────────────────────────────── */
-const Login = () => {
+const UserLogin = () => {
   usePageTitle("Sign In");
 
   const [showPassword, setShowPassword] = useState(false);
@@ -516,7 +516,7 @@ const Login = () => {
           <>
             <h1 className="gl-heading">Check your email</h1>
             <p className="gl-subheading">Enter the OTP sent to <b>{username}</b> to complete login.</p>
-            {error && <Alert type="error" message={error} />}
+            {error && <InlineAlert type="error" message={error} />}
             <form onSubmit={handleSubmit} noValidate>
               <div className="gl-field">
                 <label className="gl-label">One-Time Password (OTP)</label>
@@ -668,6 +668,14 @@ const Login = () => {
               <a href="/register" className="gl-signup-link">Create an account</a>
             </p>
 
+            {(import.meta.env.DEV || ADMIN_LOGIN_ENABLED) && (
+              <p className="gl-signup-row">
+                <a href="/login?portal=admin" className="gl-signup-link">
+                  <FaShieldAlt size={13} /> System Admin Login
+                </a>
+              </p>
+            )}
+
             {/* Status badge */}
             <div className="gl-secure-badge">
               <span className="gl-status-dot" />
@@ -687,6 +695,260 @@ const Login = () => {
 
     </div>
   );
+};
+
+/* Dedicated administrator portal. The server must authenticate the admin
+   before issuing a token or login cookies. The UI flag is not authorization. */
+const ADMIN_LOGIN_ENABLED =
+  import.meta.env.VITE_ENABLE_SYSTEM_ADMIN_LOGIN === "true";
+
+const SystemAdminLogin = () => {
+  usePageTitle("System Admin Sign In");
+
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [otpRequired, setOtpRequired] = useState(false);
+  const [mfaRequired, setMfaRequired] = useState(false);
+  const [loginOtp, setLoginOtp] = useState("");
+  const [mfaCode, setMfaCode] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const submitting = React.useRef(false);
+  const challenge = otpRequired || mfaRequired;
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!ADMIN_LOGIN_ENABLED || submitting.current) return;
+    submitting.current = true;
+    setBusy(true);
+    setError("");
+    try {
+      const { data } = await axios.post(
+        `${apiUrl}/api/auth/system-admin/login`,
+        {
+          email: email.trim(),
+          password,
+          mfaCode: mfaRequired ? mfaCode : null,
+          loginOtp: otpRequired ? loginOtp : null,
+        },
+        { withCredentials: true }
+      );
+
+      // Challenge responses are not authenticated sessions.
+      if (data?.otpRequired || data?.mfaRequired) {
+        if (data.otpRequired) setOtpRequired(true);
+        if (data.mfaRequired) setMfaRequired(true);
+        return;
+      }
+
+      // Defense in depth; the backend must enforce this before issuing credentials.
+      if (data?.role !== "ROLE_SUPER_ADMIN" ||
+          typeof data.token !== "string" || !data.token) {
+        setError("System Administrator access was not granted.");
+        return;
+      }
+
+      // Remove only account-specific keys used by the original GINUM login.
+      for (const key of [
+        "auth_token", "token", "role", "companyId", "userId",
+        "companyName", "userEmail", "permissions"
+      ]) {
+        sessionStorage.removeItem(key);
+      }
+      sessionStorage.setItem("auth_token", data.token);
+      sessionStorage.setItem("token", data.token);
+      sessionStorage.setItem("role", data.role);
+      if (data.email) sessionStorage.setItem("userEmail", data.email);
+      if (data.permissions) {
+        sessionStorage.setItem("permissions", JSON.stringify(data.permissions));
+      }
+      window.location.replace("/super-admin/dashboard");
+    } catch (err) {
+      const status = err.response?.status;
+      if (status === 404 || status === 405) {
+        setError("System Admin login is not configured on the backend.");
+      } else if (status === 429) {
+        setError("Too many attempts. Please try again later.");
+      } else if (status === 401 || status === 403) {
+        setError("Invalid credentials or administrator access denied.");
+      } else {
+        setError("Unable to sign in. Please contact your system administrator.");
+      }
+    } finally {
+      submitting.current = false;
+      setBusy(false);
+    }
+  };
+
+  const cancelChallenge = () => {
+    setOtpRequired(false);
+    setMfaRequired(false);
+    setLoginOtp("");
+    setMfaCode("");
+    setPassword("");
+    setShowPassword(false);
+    setError("");
+  };
+
+  return (
+    <div className="gl-root">
+      <aside className="gl-left">
+        <div className="gl-logo-wrap">
+          <BrandLogo variant="full" size="lg" alt="GINUM" />
+          <span className="gl-platform-label">System Admin Portal</span>
+        </div>
+        <h1 className="gl-heading">System Admin Login</h1>
+        <p className="gl-subheading">
+          Authorized System Administrators only.
+        </p>
+
+        {!ADMIN_LOGIN_ENABLED && (
+          <InlineAlert
+            type="error"
+            message="Preview only. Admin sign-in will be enabled after backend integration."
+          />
+        )}
+        {error && <div role="alert"><InlineAlert type="error" message={error} /></div>}
+
+        <form onSubmit={handleSubmit}>
+          {!challenge && (
+            <>
+              <div className="gl-field">
+                <label htmlFor="admin-email" className="gl-label">Admin email</label>
+                <div className="gl-input-wrap">
+                  <span className="gl-input-icon"><FaUser size={13} /></span>
+                  <input
+                    id="admin-email"
+                    type="email"
+                    autoComplete="username"
+                    required
+                    value={email}
+                    disabled={busy}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="gl-input gl-input-with-icon"
+                    placeholder="Enter your admin email"
+                  />
+                </div>
+              </div>
+              <div className="gl-field">
+                <label htmlFor="admin-password" className="gl-label">Password</label>
+                <div className="gl-input-wrap">
+                  <input
+                    id="admin-password"
+                    type={showPassword ? "text" : "password"}
+                    autoComplete="current-password"
+                    required
+                    value={password}
+                    disabled={busy}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="gl-input"
+                    placeholder="Enter your password"
+                    style={{ paddingRight: "3rem" }}
+                  />
+                  <button
+                    type="button"
+                    className="gl-eye-btn"
+                    onClick={() => setShowPassword((value) => !value)}
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                  >
+                    {showPassword ? <FaEyeSlash size={16} /> : <FaEye size={16} />}
+                  </button>
+                </div>
+              </div>
+            </>
+          )}
+
+          {challenge && <p className="gl-subheading">Complete verification for {email}.</p>}
+          {otpRequired && (
+            <div className="gl-field">
+              <label htmlFor="admin-otp" className="gl-label">Email verification code</label>
+              <div className="gl-input-wrap">
+                <input
+                  id="admin-otp"
+                  className="gl-input"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  disabled={busy}
+                  value={loginOtp}
+                  onChange={(e) => setLoginOtp(e.target.value)}
+                />
+              </div>
+            </div>
+          )}
+          {mfaRequired && (
+            <div className="gl-field">
+              <label htmlFor="admin-mfa" className="gl-label">Authenticator code</label>
+              <div className="gl-input-wrap">
+                <input
+                  id="admin-mfa"
+                  className="gl-input"
+                  type="text"
+                  inputMode="numeric"
+                  autoComplete="one-time-code"
+                  pattern="[0-9]{6}"
+                  maxLength={6}
+                  required
+                  disabled={busy}
+                  value={mfaCode}
+                  onChange={(e) => setMfaCode(e.target.value)}
+                />
+              </div>
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="gl-btn"
+            disabled={!ADMIN_LOGIN_ENABLED || busy}
+            style={!ADMIN_LOGIN_ENABLED || busy ? { opacity: 0.6, cursor: "not-allowed" } : undefined}
+          >
+            {busy ? "Signing in..." : challenge ? "Verify and sign in" : "Secure Sign In"}
+            <FaArrowRight className="gl-btn-icon" size={13} />
+          </button>
+          {challenge && (
+            <button type="button" className="gl-cancel-btn" disabled={busy} onClick={cancelChallenge}>
+              Cancel verification
+            </button>
+          )}
+        </form>
+
+        <p className="gl-signup-row">
+          <a href="/login" className="gl-signup-link">Back to User Login</a>
+        </p>
+        <p className="gl-subheading" style={{ fontSize: "0.8rem" }}>
+          New administrator accounts and password assistance are handled by authorized company personnel.
+        </p>
+      </aside>
+
+      <main className="gl-right" style={{
+        background: "#143749",
+        color: "#fff",
+        padding: "clamp(2rem, 5vw, 5rem)",
+      }}>
+        <div style={{ position: "relative", zIndex: 1, maxWidth: 500, margin: "auto" }}>
+          <FaShieldAlt size={48} color="#6ee7b7" aria-hidden="true" />
+          <h2 style={{ fontSize: "clamp(1.8rem, 3vw, 3rem)", margin: "1rem 0", color: "#fff" }}>
+            GINUM System Administration
+          </h2>
+          <p style={{ color: "#cfe2eb", lineHeight: 1.6 }}>
+            Manage company registrations, demo requests, users, inventory and subscriptions from one workspace.
+          </p>
+        </div>
+      </main>
+    </div>
+  );
+};
+
+const Login = () => {
+  const adminPortal = new URLSearchParams(window.location.search).get("portal") === "admin";
+  return adminPortal && (import.meta.env.DEV || ADMIN_LOGIN_ENABLED)
+    ? <SystemAdminLogin />
+    : <UserLogin />;
 };
 
 export default Login;

@@ -253,7 +253,7 @@ function SidebarAccount({ collapsed = false, onChangePassword }) {
 
       {!collapsed && (
         <small className="ginum-account-note">
-          Preview dashboard · Live records
+          System Admin Portal · Live records
         </small>
       )}
     </footer>

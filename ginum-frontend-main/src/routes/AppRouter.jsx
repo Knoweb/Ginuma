@@ -68,6 +68,10 @@ const AdminDashboardPreview = lazy(() =>
   import("../system-admin/AdminDashboard")
 );
 function AppRouter() {
+  const useNewAdminDashboard =
+    import.meta.env.DEV ||
+    import.meta.env.VITE_ENABLE_SYSTEM_ADMIN_PREVIEW === "true";
+
   return (
     <Router>
       <Routes>
@@ -84,32 +88,40 @@ function AppRouter() {
         <Route path="/forgot-password" element={<PublicRoute><ForgotPassword /></PublicRoute>} />
         <Route path="/verify-email" element={<VerifyEmailPage />} />
 
-        {(import.meta.env.DEV || import.meta.env.VITE_ENABLE_SYSTEM_ADMIN_PREVIEW === "true") && (
-  <Route
-    path="/super-admin/preview"
-    element={
-      <PrivateRoute requiredRole="ROLE_SUPER_ADMIN">
-        <Suspense fallback={<div>Loading dashboard...</div>}>
-          <AdminDashboardPreview />
-        </Suspense>
-      </PrivateRoute>
-    }
-  />
-)}
-        {/* Super Admin Routes */}
+        {/* System Admin Routes: one protected route tree */}
         <Route
           path="/super-admin"
-          element={
-             <PrivateRoute requiredRole="ROLE_SUPER_ADMIN">
-              <SuperAdminDashboard />
-            </PrivateRoute>
-          }
+          element={<PrivateRoute requiredRole="ROLE_SUPER_ADMIN" />}
         >
           <Route index element={<Navigate to="dashboard" replace />} />
-          <Route path="dashboard" element={<Dashboard />} />
-          <Route path="companies" element={<AllCompanies />} />
-          <Route path="requests" element={<CompanyRequests />} />
-          <Route path="reset-password" element={<ResetPasswordForm />} />
+
+          {useNewAdminDashboard && (
+            <>
+              <Route
+                path="dashboard"
+                element={
+                  <Suspense fallback={<div>Loading dashboard...</div>}>
+                    <AdminDashboardPreview />
+                  </Suspense>
+                }
+              />
+              <Route
+                path="preview"
+                element={<Navigate to="/super-admin/dashboard" replace />}
+              />
+            </>
+          )}
+
+          {/* Original layout and pages retained for compatibility */}
+          <Route element={<SuperAdminDashboard />}>
+            {!useNewAdminDashboard && (
+              <Route path="dashboard" element={<Dashboard />} />
+            )}
+            <Route path="legacy-dashboard" element={<Dashboard />} />
+            <Route path="companies" element={<AllCompanies />} />
+            <Route path="requests" element={<CompanyRequests />} />
+            <Route path="reset-password" element={<ResetPasswordForm />} />
+          </Route>
         </Route>
 
         {/* Admin Routings */}
