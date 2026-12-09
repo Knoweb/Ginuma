@@ -47,6 +47,12 @@ public class AppUserService {
         }
 
         String cleanRole = request.getRole() != null ? request.getRole().replace("ROLE_", "").toUpperCase() : "USER";
+        if ("SUPER_ADMIN".equals(
+        cleanRole.replace("ROLE_", "").trim())) {
+    throw new IllegalArgumentException(
+            "System Administrator role cannot be assigned to regular users."
+    );
+}
 
         AppUser newUser = new AppUser();
         newUser.setEmail(request.getEmail());
@@ -70,6 +76,12 @@ public class AppUserService {
     public AppUser assignUser(Integer companyId, AppUser user) {
         Optional<AppUser> existingUser = appUserRepository.findByEmail(user.getEmail());
         String cleanRole = user.getRole() != null ? user.getRole().replace("ROLE_", "").toUpperCase() : "USER";
+        if ("SUPER_ADMIN".equals(
+        cleanRole.replace("ROLE_", "").trim())) {
+    throw new IllegalArgumentException(
+        "System Administrator role cannot be assigned to regular users."
+    );
+}
 
         AppUser savedUser;
         if (existingUser.isPresent()) {

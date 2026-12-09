@@ -39,6 +39,10 @@ public class AuthController {
 
     private static final Logger logger = LoggerFactory.getLogger(AuthController.class);
 
+    // Opt in only in an approved test environment until production security review.
+    @org.springframework.beans.factory.annotation.Value("${APP_SYSTEM_ADMIN_LOGIN_ENABLED:false}")
+    private boolean systemAdminLoginEnabled;
+
     private static final int MAX_FAILED_ATTEMPTS = 5;
     private static final int LOCK_TIME_DURATION_MINUTES = 15;
 
@@ -57,11 +61,40 @@ public class AuthController {
     @CrossOrigin
     @PostMapping("/login")
     public ResponseEntity<?> login(@Valid @RequestBody AuthRequest authRequest) {
+        return authenticateLogin(authRequest, false);
+    }
+
+    @PostMapping("/system-admin/login")
+    public ResponseEntity<?> systemAdminLogin(@Valid @RequestBody AuthRequest authRequest) {
+        if (!systemAdminLoginEnabled) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(java.util.Map.of("error", "System Admin login is not enabled"));
+        }
+        return authenticateLogin(authRequest, true);
+    }
+
+    private boolean isSystemAdmin(Admin admin) {
+        return "SUPER_ADMIN".equals(admin.getRole()) || "ROLE_SUPER_ADMIN".equals(admin.getRole());
+    }
+
+    private ResponseEntity<?> adminLoginDenied() {
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                .body(java.util.Map.of("error", "Invalid credentials or administrator access denied"));
+    }
+
+    private ResponseEntity<?> authenticateLogin(AuthRequest authRequest, boolean adminOnly) {
         try {
             String cleanEmail = authRequest.getEmail() != null ? authRequest.getEmail().trim() : "";
 
             java.util.Optional<AppUser> userOpt = userRepository.findByEmailIgnoreCase(cleanEmail);
             java.util.Optional<Company> checkCompanyOpt = companyRepository.findByEmailIgnoreCase(cleanEmail);
+
+            // Do not let non-admin accounts enter the administrator authentication flow.
+            // Reject ambiguous identities across the three account tables as well.
+            if (adminOnly && (userOpt.isPresent() || checkCompanyOpt.isPresent()
+                    || adminRepository.findByEmail(cleanEmail).filter(this::isSystemAdmin).isEmpty())) {
+                return adminLoginDenied();
+            }
 
             if (userOpt.isEmpty() && checkCompanyOpt.isPresent()) {
                 Company company = checkCompanyOpt.get();
@@ -94,6 +127,16 @@ public class AuthController {
 
             UserDetails userDetails = (UserDetails) authentication.getPrincipal();
             String role = authentication.getAuthorities().iterator().next().getAuthority();
+
+            // Verify both the authenticated authority and the actual admin record before issuing credentials.
+           if ((adminOnly || "ROLE_SUPER_ADMIN".equals(role))
+        && (!"ROLE_SUPER_ADMIN".equals(role)
+        || userOpt.isPresent()
+        || checkCompanyOpt.isPresent()
+        || adminRepository.findByEmail(userDetails.getUsername())
+                .filter(this::isSystemAdmin).isEmpty())) {
+    return adminLoginDenied();
+}
 
             boolean mfaEnabled = false;
             String mfaSecret = null;
@@ -190,6 +233,10 @@ public class AuthController {
                     .body(buildLoginResponse(userDetails.getUsername(), role, token)); // Keeping token in body for backwards compatibility with mobile app
 
         } catch (BadCredentialsException e) {
+            if (adminOnly) {
+                logger.warn("System Admin login denied");
+                return adminLoginDenied();
+            }
             logger.warn("Failed login attempt for email: {}", authRequest.getEmail());
             
             java.util.Optional<AppUser> userOpt = userRepository.findByEmail(authRequest.getEmail());
@@ -206,6 +253,11 @@ public class AuthController {
             
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(java.util.Map.of("error", "Invalid credentials"));
         } catch (RuntimeException e) {
+            if (adminOnly) {
+                logger.error("System Admin authentication could not complete", e);
+                return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
+                        .body(java.util.Map.of("error", "Unable to sign in"));
+            }
             logger.error("Error during login for email: {}", authRequest.getEmail(), e);
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(java.util.Map.of("error", e.getMessage()));
         }
