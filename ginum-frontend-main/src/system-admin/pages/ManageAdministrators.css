@@ -1,0 +1,34 @@
+.ginum-system-admin .ginum-sidebar-account .ginum-account-action.ginum-manage-admin-active {
+  background: var(--admin-light-blue, #90C8EC);
+  color: var(--admin-navy, #1A335A);
+  font-weight: 600;
+}
+.ginum-system-admin .ginum-admin-management { display: grid; gap: 20px; min-width: 0; }
+.ginum-system-admin .ginum-admin-management .content-card { min-width: 0; }
+.ginum-system-admin .ginum-admin-management h2 { margin: 0 0 12px; color: var(--admin-navy, #1A335A); }
+.ginum-system-admin .ginum-admin-management p { line-height: 1.55; overflow-wrap: anywhere; }
+.ginum-system-admin .ginum-admin-management fieldset { min-width: 0; border: 0; padding: 0; margin: 20px 0 0; }
+.ginum-system-admin .ginum-admin-management-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.ginum-system-admin .ginum-admin-management-fields label { display: grid; gap: 7px; font-weight: 600; min-width: 0; color: var(--admin-navy, #1A335A); }
+.ginum-system-admin .ginum-admin-management-fields input { box-sizing: border-box; width: 100%; min-width: 0; padding: 10px 12px; min-height: 44px; border: 1px solid #cbd5e1; border-radius: 8px; background: #fff; color: #0f172a; font: inherit; font-weight: 400; }
+.ginum-system-admin .ginum-admin-management-fields input[readonly] { background: #f1f5f9; }
+.ginum-system-admin .ginum-admin-password-help { font-size: 13px; color: #475569; }
+.ginum-system-admin .ginum-admin-confirm { display: flex; gap: 10px; align-items: flex-start; margin: 16px 0; line-height: 1.5; }
+.ginum-system-admin .ginum-admin-confirm input { flex: 0 0 auto; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--admin-navy, #1A335A); }
+.ginum-system-admin .ginum-admin-management-actions, .ginum-system-admin .ginum-admin-list-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; justify-content: space-between; }
+.ginum-system-admin .ginum-admin-management-actions { justify-content: flex-end; }
+.ginum-system-admin .ginum-admin-primary, .ginum-system-admin .ginum-admin-secondary { font: inherit; font-weight: 600; border-radius: 8px; min-height: 44px; padding: 9px 16px; cursor: pointer; }
+.ginum-system-admin .ginum-admin-primary { background: var(--admin-navy, #1A335A); color: white; border: 1px solid transparent; }
+.ginum-system-admin .ginum-admin-secondary { color: var(--admin-navy, #1A335A); background: white; border: 1px solid #cbd5e1; }
+.ginum-system-admin .ginum-admin-management :is(button,input):focus-visible { outline: 2px solid var(--admin-navy, #1A335A); outline-offset: 2px; }
+.ginum-system-admin .ginum-admin-management button:disabled { opacity: .55; cursor: not-allowed; }
+.ginum-system-admin .ginum-admin-error { color: #991b1b; background: #fef2f2; padding: 12px; border-radius: 8px; }
+.ginum-system-admin .ginum-admin-notice { color: #166534; background: #f0fdf4; padding: 12px; border-radius: 8px; }
+.ginum-system-admin .ginum-admin-table-wrap { overflow-x: auto; width: 100%; }
+.ginum-system-admin .ginum-admin-table-wrap table { width: 100%; border-collapse: collapse; text-align: left; }
+.ginum-system-admin .ginum-admin-table-wrap :is(th,td) { padding: 12px 10px; border-bottom: 1px solid #e2e8f0; overflow-wrap: anywhere; }
+.ginum-system-admin .ginum-admin-table-wrap th { background: #f1f5f9; color: var(--admin-navy, #1A335A); }
+@media (max-width: 600px) {
+  .ginum-system-admin .ginum-admin-management-fields { grid-template-columns: minmax(0, 1fr); }
+  .ginum-system-admin .ginum-admin-management-actions > button { flex: 1 1 auto; }
+}

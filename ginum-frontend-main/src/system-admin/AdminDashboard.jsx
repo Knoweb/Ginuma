@@ -20,6 +20,7 @@ import {
   X,
   KeyRound,
   LogOut,
+  ShieldPlus,
 } from 'lucide-react';
 
 import './index.css';
@@ -33,6 +34,7 @@ import './SidebarAccount.css';
 import './ChangePassword.css';
 import './BrandIdentity.css';
 import ChangePassword from './components/ChangePassword';
+import ManageAdministrators, { getAdministratorAccess } from './pages/ManageAdministrators';
 import ActivityChart from './components/ActivityChart';
 import DemoRequests from './pages/DemoRequests';
 import CompanyRequests from './pages/CompanyRequests';
@@ -195,7 +197,7 @@ function mapManagedItem(row) {
   return { id: `ITM-${String(row.itemId).padStart(3,'0')}`, databaseId: row.itemId, itemCode: row.itemCode, name: row.name || 'Unnamed item', category: row.category, itemType: row.itemType, companyId: row.companyId, company: row.companyName || 'No company', currentStock: row.currentStock, unit: row.unit, active: row.active, status: row.active ? 'Active' : 'Inactive' };
 }
 
-function SidebarAccount({ collapsed = false, onChangePassword }) {
+function SidebarAccount({ collapsed = false, onChangePassword, canManageAdmins, manageAdminsActive, onManageAdmins }) {
   const navigate = useNavigate();
   const [isSigningOut, setIsSigningOut] = useState(false);
 
@@ -225,6 +227,20 @@ function SidebarAccount({ collapsed = false, onChangePassword }) {
           <span>Administrator account</span>
           <strong>System Administrator</strong>
         </div>
+      )}
+
+      {canManageAdmins && (
+        <button
+          type="button"
+          className={`ginum-account-action${manageAdminsActive ? ' ginum-manage-admin-active' : ''}`}
+          aria-label="Manage Administrators"
+          aria-current={manageAdminsActive ? 'page' : undefined}
+          title="Manage Administrators"
+          onClick={onManageAdmins}
+        >
+          <ShieldPlus size={18} aria-hidden="true" />
+          {!collapsed && <span>Manage Administrators</span>}
+        </button>
       )}
 
       <button
@@ -265,6 +281,14 @@ function SidebarAccount({ collapsed = false, onChangePassword }) {
 
 function App() {
   const [activePage, setActivePage] = useState('Dashboard');
+  const [canManageAdmins, setCanManageAdmins] = useState(false);
+  useEffect(() => {
+    const controller = new AbortController();
+    getAdministratorAccess(controller.signal)
+      .then(allowed => { if (!controller.signal.aborted) setCanManageAdmins(allowed); })
+      .catch(() => { if (!controller.signal.aborted) setCanManageAdmins(false); });
+    return () => controller.abort();
+  }, []);
   // Mobile drawer is independent of the adjustable desktop sidebar.
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const mobileDrawerRef = useRef(null);
@@ -1003,7 +1027,7 @@ function App() {
             </button>
           ))}
         </nav>
-        <SidebarAccount collapsed={sidebarCollapsed} onChangePassword={() => setActivePage('Change Password')} />
+        <SidebarAccount collapsed={sidebarCollapsed} onChangePassword={() => setActivePage('Change Password')} canManageAdmins={canManageAdmins} manageAdminsActive={activePage === 'Manage Administrators'} onManageAdmins={() => setActivePage('Manage Administrators')} />
         {!sidebarCollapsed && (
           <div
             className="sidebar-resize-handle"
@@ -1072,7 +1096,7 @@ function App() {
               </button>
             ))}
           </nav>
-          <SidebarAccount onChangePassword={() => handleMobileNavigation('Change Password')} />
+          <SidebarAccount onChangePassword={() => handleMobileNavigation('Change Password')} canManageAdmins={canManageAdmins} manageAdminsActive={activePage === 'Manage Administrators'} onManageAdmins={() => handleMobileNavigation('Manage Administrators')} />
         </div>
       </dialog>
 
@@ -1097,7 +1121,9 @@ function App() {
             {activePage}
             <span
               className="ginum-dashboard-demo-label"
-              title={activePage === 'Change Password'
+              title={activePage === 'Manage Administrators'
+                ? 'Authorized system administrator account provisioning.'
+                : activePage === 'Change Password'
                 ? 'Changes your authenticated account password.'
                 : activePage === 'System Activities'
                 ? 'Saved request dates and latest reviews plus session company, user and item actions, read-only.'
@@ -1117,7 +1143,7 @@ function App() {
                   ? 'Read-only subscription expiry monitoring; payment processing unavailable.'
                   : 'Local prototype — sample data only.'}
             >
-              {activePage === 'Change Password' ? 'Account settings' : activePage === 'Demo Requests' ? (demoLoading || demoError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Company Requests' ? (companyReviewLoading || companyReviewError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Companies' ? (managementLoading || managementError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Users' ? (userLoading || userError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Manage Items' ? (itemLoading || itemError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Subscriptions' ? (subscriptionLoading || subscriptionError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Notifications' ? (notificationsIncomplete ? 'Partial data or loading' : 'Live alerts') : ['Dashboard', 'System Activities'].includes(activePage) ? ((activePage === 'Dashboard' ? notificationsIncomplete : activityDataIncomplete) ? 'Partial data or loading' : 'Live records') : 'Preview'}
+              {activePage === 'Manage Administrators' ? 'Restricted access' : activePage === 'Change Password' ? 'Account settings' : activePage === 'Demo Requests' ? (demoLoading || demoError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Company Requests' ? (companyReviewLoading || companyReviewError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Companies' ? (managementLoading || managementError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Users' ? (userLoading || userError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Manage Items' ? (itemLoading || itemError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Subscriptions' ? (subscriptionLoading || subscriptionError ? 'Data unavailable or loading' : 'Database connected') : activePage === 'Notifications' ? (notificationsIncomplete ? 'Partial data or loading' : 'Live alerts') : ['Dashboard', 'System Activities'].includes(activePage) ? ((activePage === 'Dashboard' ? notificationsIncomplete : activityDataIncomplete) ? 'Partial data or loading' : 'Live records') : 'Preview'}
             </span>
           </h2>
           <div className="ginum-topbar-actions">
@@ -1323,6 +1349,8 @@ function App() {
               <ActivityChart activities={allAvailableActivities} incomplete={activityDataIncomplete} />
             </>
 
+          ) : activePage === 'Manage Administrators' && canManageAdmins ? (
+            <ManageAdministrators />
           ) : activePage === 'Change Password' ? (
             <ChangePassword onCancel={() => setActivePage('Dashboard')} />
           ) : activePage === 'Demo Requests' ? (
