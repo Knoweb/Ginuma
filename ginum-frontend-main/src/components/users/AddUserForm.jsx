@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { FaPlusCircle, FaTimes, FaEye, FaEyeSlash, FaSpinner } from "react-icons/fa";
-import { FiUserPlus, FiShield, FiUser, FiMail, FiPhone, FiBriefcase, FiLock, FiCheckCircle, FiKey } from "react-icons/fi";
+import { FaPlusCircle, FaTimes, FaEye, FaEyeSlash, FaSpinner } from "../../ui/icons/react-icons-fa.js";
+import { FiUserPlus, FiShield, FiUser, FiMail, FiPhone, FiBriefcase, FiLock, FiCheckCircle, FiKey } from "../../ui/icons/react-icons-fi.js";
 import { useNavigate } from "react-router-dom";
 import AddEmployeeForm from "../Employee/AddEmployeeForm";
 import { apiUrl } from "../../utils/api";

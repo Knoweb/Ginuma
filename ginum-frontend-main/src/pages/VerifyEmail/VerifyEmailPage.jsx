@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import axios from "axios";
 import { apiUrl } from "../../utils/api";
-import { FaCheckCircle, FaExclamationTriangle, FaEnvelope, FaSpinner, FaArrowRight } from "react-icons/fa";
+import { FaCheckCircle, FaExclamationTriangle, FaEnvelope, FaSpinner, FaArrowRight } from "../../ui/icons/react-icons-fa.js";
 import BrandLogo from "../../components/common/BrandLogo";
 
 const VerifyEmailPage = () => {

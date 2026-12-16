@@ -11,7 +11,7 @@ import {
   FaSpinner,
   FaShieldAlt,
   FaCloudUploadAlt,
-} from "react-icons/fa";
+} from "../../ui/icons/react-icons-fa.js";
 import axios from "axios";
 import { apiUrl } from "../../utils/api";
 import api from "../../utils/api";

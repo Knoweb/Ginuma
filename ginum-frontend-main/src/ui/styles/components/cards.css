@@ -1,0 +1,9 @@
+@layer components {
+  /* Cards & Panels */
+  .gl-card {
+    @apply bg-white border border-slate-200/60 shadow-sm rounded-ginum-card overflow-hidden;
+  }
+  .gl-card-hover {
+    @apply transition-all duration-300 hover:shadow-md hover:-translate-y-0.5 hover:border-slate-300;
+  }
+}

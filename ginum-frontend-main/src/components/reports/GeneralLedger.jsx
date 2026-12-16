@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { FiPrinter, FiDownload, FiRefreshCw, FiCalendar, FiSearch, FiChevronDown, FiChevronUp, FiFolder, FiFolderMinus, FiFileText, FiBookOpen } from "react-icons/fi";
+import { FiPrinter, FiDownload, FiRefreshCw, FiCalendar, FiSearch, FiChevronDown, FiChevronUp, FiFolder, FiFolderMinus, FiFileText, FiBookOpen } from "../../ui/icons/react-icons-fi.js";
 import { apiUrl } from "../../utils/api";
 import PageHeader from "../common/PageHeader";
 

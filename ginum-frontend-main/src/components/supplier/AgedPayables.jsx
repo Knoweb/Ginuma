@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { apiUrl } from "../../utils/api";
 import PageHeader from "../common/PageHeader";
-import { FiClock } from "react-icons/fi";
+import { FiClock } from "../../ui/icons/react-icons-fi.js";
 import {
   FaSpinner,
   FaSearch,
@@ -15,7 +15,7 @@ import {
   FaExclamationCircle,
   FaReceipt,
   FaCalendarAlt,
-} from "react-icons/fa";
+} from "../../ui/icons/react-icons-fa.js";
 
 import {
   exportAgedPayablesToCSV,

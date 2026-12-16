@@ -8,12 +8,12 @@ import {
   MdFilterList,
   MdDateRange,
   MdReceipt,
-} from "react-icons/md";
-import { FaFileCsv } from "react-icons/fa";
+} from "../../ui/icons/react-icons-md.js";
+import { FaFileCsv } from "../../ui/icons/react-icons-fa.js";
 import { apiUrl } from "../../utils/api";
 import Alert from "../../components/Alert/Alert";
 import PageHeader from "../common/PageHeader";
-import { FiMonitor } from "react-icons/fi";
+import { FiMonitor } from "../../ui/icons/react-icons-fi.js";
 
 function BankReconsilation() {
   const [transactions, setTransactions] = useState([]);

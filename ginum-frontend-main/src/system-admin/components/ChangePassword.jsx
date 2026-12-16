@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { KeyRound } from 'lucide-react';
+import { KeyRound } from "../../ui/icons/lucide-react.js";
 import { apiUrl } from '../../utils/api';
 
 const emptyForm = {

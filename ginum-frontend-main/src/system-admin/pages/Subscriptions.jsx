@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, Eye, RefreshCw } from 'lucide-react';
+import { Search, Eye, RefreshCw } from "../../ui/icons/lucide-react.js";
 
 const labels = { CURRENT:'Current', EXPIRING_SOON:'Expiring Soon', EXPIRED:'Expired', NOT_SET:'Not Set' };
 const badgeClasses = { CURRENT:'active', EXPIRING_SOON:'pending', EXPIRED:'suspended', NOT_SET:'updated' };

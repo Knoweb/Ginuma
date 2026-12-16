@@ -13,11 +13,16 @@ import {
   FiRefreshCw,
   FiUsers,
   FiX,
-} from "react-icons/fi";
+} from "../../ui/icons/react-icons-fi.js";
 import { apiUrl } from "../../utils/api";
 import PageHeader from "../common/PageHeader";
 import Alert from "../Alert/Alert";
 import AddCustomerForm from "./AddCustomer";
+import UiInput from "../../ui/components/Input/Input.jsx";
+import UiButton from "../../ui/components/Button/Button.jsx";
+import UiCard from "../../ui/components/Card/Card.jsx";
+import UiTable from "../../ui/components/Table/Table.jsx";
+
 
 const CustomersList = () => {
   const navigate = useNavigate();
@@ -234,7 +239,7 @@ const CustomersList = () => {
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <FiSearch className="text-gray-400" />
               </div>
-              <input
+              <UiInput
                 type="text"
                 placeholder="Search customers..."
                 className="gl-input pl-10 w-full"
@@ -243,7 +248,7 @@ const CustomersList = () => {
               />
             </div>
 
-            <button
+            <UiButton
               type="button"
               onClick={() => {
                 console.log("Add Customer clicked");
@@ -252,13 +257,13 @@ const CustomersList = () => {
               className="gl-btn gl-btn-primary"
             >
               <FiPlus className="mr-1.5" /> Add Customer
-            </button>
+            </UiButton>
           </div>
         }
       />
 
       {filteredCustomers.length === 0 ? (
-        <div className="gl-card p-12 text-center flex flex-col items-center justify-center min-h-[300px]">
+        <UiCard className="gl-card p-12 text-center flex flex-col items-center justify-center min-h-[300px]">
           <div className="h-16 w-16 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-500 mb-4 shadow-sm border border-indigo-100/50 mx-auto">
             <FiUser size={30} />
           </div>
@@ -279,11 +284,11 @@ const CustomersList = () => {
           >
             <FiPlus /> Add New Customer
           </button>
-        </div>
+        </UiCard>
       ) : (
         <div className="gl-table-container">
           <div className="overflow-x-auto">
-            <table className="gl-table">
+            <UiTable className="gl-table">
               <thead>
                 <tr>
                   <th
@@ -411,7 +416,7 @@ const CustomersList = () => {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </UiTable>
           </div>
 
           <div className="bg-gray-50 px-6 py-3 text-sm text-gray-600">

@@ -18,7 +18,7 @@ import {
   FaPlus,
   FaEdit,
   FaTrash
-} from "react-icons/fa";
+} from "../../ui/icons/react-icons-fa.js";
 import { apiUrl } from "../../utils/api";
 import PageHeader from "../../components/common/PageHeader";
 

@@ -1090,7 +1090,7 @@
 .lp-cta-blob-1 {
   width: 400px;
   height: 400px;
-  background: #90C8EC;
+  background: var(--ginum-light-blue);
   top: -100px;
   left: 10%;
   opacity: 0.12;
@@ -1099,7 +1099,7 @@
 .lp-cta-blob-2 {
   width: 500px;
   height: 500px;
-  background: #1A335A;
+  background: var(--ginum-navy);
   bottom: -150px;
   right: 5%;
   opacity: 0.25;
@@ -1143,8 +1143,8 @@
 }
 
 .lp-cta-btn-primary {
-  background: #90C8EC;
-  color: #1A335A;
+  background: var(--ginum-light-blue);
+  color: var(--ginum-navy);
   font-weight: 700;
   padding: 0.8rem 2rem;
   border-radius: 9999px;

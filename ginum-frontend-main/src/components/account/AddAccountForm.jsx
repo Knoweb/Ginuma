@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { FaSpinner } from "react-icons/fa";
-import { FiBook, FiDollarSign, FiTag, FiLayers } from "react-icons/fi";
+import { FaSpinner } from "../../ui/icons/react-icons-fa.js";
+import { FiBook, FiDollarSign, FiTag, FiLayers } from "../../ui/icons/react-icons-fi.js";
 import api from "../../utils/api";
 import Alert from "../../components/Alert/Alert";
 

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Search, Eye } from 'lucide-react';
+import { Search, Eye } from "../../ui/icons/lucide-react.js";
 
 const modules = {
   'Demo request': 'Demo Requests',

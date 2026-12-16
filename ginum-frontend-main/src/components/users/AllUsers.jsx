@@ -12,8 +12,8 @@ import {
   FiX,
   FiInfo,
   FiMoreVertical,
-} from "react-icons/fi";
-import { FaSpinner } from "react-icons/fa";
+} from "../../ui/icons/react-icons-fi.js";
+import { FaSpinner } from "../../ui/icons/react-icons-fa.js";
 import { apiUrl } from "../../utils/api";
 import api from "../../utils/api";
 import Alert from "../Alert/Alert";

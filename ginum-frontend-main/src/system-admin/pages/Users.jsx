@@ -1,5 +1,5 @@
 import { useState, useRef } from 'react';
-import { Search, Eye, Ban, CheckCircle } from 'lucide-react';
+import { Search, Eye, Ban, CheckCircle } from "../../ui/icons/lucide-react.js";
 
 export default function Users({ users, onUpdateUser, loading, loadError, saving, enabled, onRefresh }) {
   const [search, setSearch] = useState('');

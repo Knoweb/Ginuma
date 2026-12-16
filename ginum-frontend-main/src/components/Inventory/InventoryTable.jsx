@@ -1,5 +1,5 @@
 import React from "react";
-import { FiPower } from "react-icons/fi";
+import { FiPower } from "../../ui/icons/react-icons-fi.js";
 import {
   Package,
   Pencil,
@@ -7,7 +7,10 @@ import {
   ArrowUpCircle,
   ArrowDownCircle,
   Plus,
-} from "lucide-react";
+} from "../../ui/icons/lucide-react.js";
+import UiCard from "../../ui/components/Card/Card.jsx";
+import UiTable from "../../ui/components/Table/Table.jsx";
+
 
 const formatAmount = (amount) => {
   const value = Number(amount || 0);
@@ -70,7 +73,7 @@ const InventoryTable = ({
 }) => {
   if (filteredItems.length === 0) {
     return (
-      <div className="gl-card p-12 text-center flex flex-col items-center justify-center min-h-[300px]">
+      <UiCard className="gl-card p-12 text-center flex flex-col items-center justify-center min-h-[300px]">
         <div className="h-16 w-16 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-500 mb-4 shadow-sm border border-indigo-100/50 mx-auto">
           <Package size={30} />
         </div>
@@ -86,14 +89,14 @@ const InventoryTable = ({
         >
           <Plus size={16} /> Add New Item
         </button>
-      </div>
+      </UiCard>
     );
   }
 
   return (
     <div className="gl-table-container">
       <div className="overflow-x-auto">
-        <table className="gl-table">
+        <UiTable className="gl-table">
           <thead>
             <tr>
               <th>
@@ -266,7 +269,7 @@ const InventoryTable = ({
               );
             })}
           </tbody>
-        </table>
+        </UiTable>
       </div>
 
       <div className="bg-gray-50 px-6 py-3 text-sm text-gray-600">

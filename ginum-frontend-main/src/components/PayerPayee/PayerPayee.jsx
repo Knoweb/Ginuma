@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaUser, FaBuilding, FaUserTie } from "react-icons/fa";
+import { FaUser, FaBuilding, FaUserTie } from "../../ui/icons/react-icons-fa.js";
 import AddCustomerForm from "../customer/AddCustomer"; 
 import AddSupplierForm from "../supplier/AddSupplierForm";
 import AddEmployeeForm from "../Employee/AddEmployeeForm";

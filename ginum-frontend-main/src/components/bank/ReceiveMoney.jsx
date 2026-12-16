@@ -6,7 +6,7 @@ import {
   FaHandHoldingUsd,
   FaUser,
   FaUniversity,
-} from "react-icons/fa";
+} from "../../ui/icons/react-icons-fa.js";
 import {
   FiCreditCard,
   FiCalendar,
@@ -14,7 +14,7 @@ import {
   FiFileText,
   FiArrowLeft,
   FiDollarSign,
-} from "react-icons/fi";
+} from "../../ui/icons/react-icons-fi.js";
 import { useNavigate } from "react-router-dom";
 import { apiUrl } from "../../utils/api";
 import Alert from "../../components/Alert/Alert";

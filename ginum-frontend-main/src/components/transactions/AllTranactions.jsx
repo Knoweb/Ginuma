@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { FiSearch, FiDownload, FiFilter, FiX, FiList } from "react-icons/fi";
+import { FiSearch, FiDownload, FiFilter, FiX, FiList } from "../../ui/icons/react-icons-fi.js";
 import api from "../../utils/api";
 import { useNavigate } from "react-router-dom";
 import PageHeader from "../common/PageHeader";

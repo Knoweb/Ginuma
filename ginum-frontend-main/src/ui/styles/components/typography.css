@@ -1,0 +1,16 @@
+@layer components {
+  /* Typography */
+  .gl-heading {
+    font-family: var(--font-heading);
+    @apply text-2xl md:text-[28px] font-bold text-slate-900 tracking-tight leading-[1.2];
+  }
+  .gl-subheading {
+    @apply text-[14px] text-slate-500 font-normal;
+  }
+  .gl-section-title {
+    @apply text-[18px] font-semibold text-slate-800 tracking-tight;
+  }
+  .gl-card-title {
+    @apply text-[15px] font-semibold text-slate-800;
+  }
+}

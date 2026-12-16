@@ -7,11 +7,11 @@ import {
   FaSyncAlt,
   FaSpinner,
   FaEye,
-} from "react-icons/fa";
+} from "../../ui/icons/react-icons-fa.js";
 
 import { apiUrl as API_BASE_URL } from "../../utils/api";
 import PageHeader from "../common/PageHeader";
-import { FiFileText, FiPlus, FiSearch } from "react-icons/fi";
+import { FiFileText, FiPlus, FiSearch } from "../../ui/icons/react-icons-fi.js";
 
 function AllPurchases() {
   const navigate = useNavigate();

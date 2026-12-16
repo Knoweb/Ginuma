@@ -14,11 +14,16 @@ import {
   FiHash,
   FiX,
   FiUsers
-} from "react-icons/fi";
+} from "../../ui/icons/react-icons-fi.js";
 import {apiUrl} from "../../utils/api";
 import Alert from "../Alert/Alert";
 import EditEmployeeForm from "./EditEmployeeForm";
 import PageHeader from "../../components/common/PageHeader";
+import UiInput from "../../ui/components/Input/Input.jsx";
+import UiButton from "../../ui/components/Button/Button.jsx";
+import UiCard from "../../ui/components/Card/Card.jsx";
+import UiTable from "../../ui/components/Table/Table.jsx";
+
 
 
 const AllEmployeePage = () => {
@@ -161,7 +166,7 @@ const AllEmployeePage = () => {
               <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
                 <FiSearch className="text-slate-400" />
               </div>
-              <input
+              <UiInput
                 type="text"
                 placeholder="Search employees..."
                 className="gl-input pl-10 h-10 w-full sm:w-64"
@@ -169,35 +174,35 @@ const AllEmployeePage = () => {
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
             </div>
-            <button 
+            <UiButton
               onClick={() => navigate("/employee/new")} 
               className="gl-btn gl-btn-primary"
             >
               <FiPlus className="mr-1.5" /> Add Employee
-            </button>
+            </UiButton>
           </div>
         }
       />
 
       {filteredEmployees.length === 0 ? (
-        <div className="gl-card p-12 text-center flex flex-col items-center justify-center min-h-[300px]">
+        <UiCard className="gl-card p-12 text-center flex flex-col items-center justify-center min-h-[300px]">
           <div className="h-16 w-16 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-500 mb-4 shadow-sm border border-indigo-100/50">
             <FiUsers size={30} />
           </div>
           <p className="text-slate-500 font-medium text-lg">
             {employees.length === 0 ? "No employees found." : "No matching employees found."}
           </p>
-          <button 
+          <UiButton
             onClick={() => navigate("/employee/new")} 
             className="mt-6 gl-btn gl-btn-primary"
           >
             <FiPlus className="mr-1.5" /> Add New Employee
-          </button>
-        </div>
+          </UiButton>
+        </UiCard>
       ) : (
         <div className="gl-table-container">
           <div className="overflow-x-auto">
-            <table className="gl-table">
+            <UiTable className="gl-table">
               <thead>
                 <tr>
                   <th scope="col" className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -312,7 +317,7 @@ const AllEmployeePage = () => {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </UiTable>
           </div>
         </div>
       )}

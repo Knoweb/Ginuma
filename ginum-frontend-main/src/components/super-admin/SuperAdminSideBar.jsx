@@ -8,7 +8,7 @@ import {
   FaSignOutAlt,
   FaChevronDown,
   FaChevronRight,
-} from "react-icons/fa";
+} from "../../ui/icons/react-icons-fa.js";
 import api from "../../utils/api";
 import BrandLogo from "../common/BrandLogo";
 

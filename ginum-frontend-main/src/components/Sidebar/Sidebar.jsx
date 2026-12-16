@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from "react-router-dom";
 import { navItems } from "../../config/navigation";
-import { FaChevronDown, FaChevronUp } from "react-icons/fa";
+import { FaChevronDown, FaChevronUp } from "../../ui/icons/react-icons-fa.js";
 import { useState, useEffect, useRef } from "react";
 import BrandLogo from "../common/BrandLogo";
 

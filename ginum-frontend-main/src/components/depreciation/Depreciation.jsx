@@ -9,7 +9,7 @@ import {
   FaTimes,
   FaChartLine,
   FaCoins,
-} from "react-icons/fa";
+} from "../../ui/icons/react-icons-fa.js";
 import { apiUrl } from "../../utils/api";
 import Alert from "../Alert/Alert";
 import PageHeader from "../common/PageHeader";

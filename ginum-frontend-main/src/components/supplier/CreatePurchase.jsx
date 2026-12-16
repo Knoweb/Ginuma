@@ -11,8 +11,8 @@ import {
   FiFilePlus,
   FiInfo,
   FiPercent,
-} from "react-icons/fi";
-import { FaSpinner, FaTimes } from "react-icons/fa";
+} from "../../ui/icons/react-icons-fi.js";
+import { FaSpinner, FaTimes } from "../../ui/icons/react-icons-fa.js";
 import AddAccountForm from "../account/AddAccountForm";
 import NewProjectForm from "../projects/NewProjectForm";
 import { apiUrl } from "../../utils/api";

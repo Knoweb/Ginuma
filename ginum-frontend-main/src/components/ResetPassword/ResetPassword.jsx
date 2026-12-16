@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FaEye, FaEyeSlash } from "react-icons/fa";
+import { FaEye, FaEyeSlash } from "../../ui/icons/react-icons-fa.js";
 
 const ResetPassword = () => {
   const [user, setUser] = useState("");

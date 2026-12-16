@@ -154,7 +154,7 @@
 .gl-input:focus {
   outline: none;
   background: #ffffff;
-  border-color: #1A335A;
+  border-color: var(--ginum-navy);
   box-shadow: 0 0 0 4px rgba(144, 200, 236, 0.4);
 }
 
@@ -212,8 +212,8 @@
 }
 
 .gl-checkbox:checked {
-  background: #1A335A;
-  border-color: #1A335A;
+  background: var(--ginum-navy);
+  border-color: var(--ginum-navy);
 }
 
 .gl-checkbox:checked::after {
@@ -231,7 +231,7 @@
 .gl-forgot {
   font-size: 0.85rem;
   font-weight: 600;
-  color: #1A335A;
+  color: var(--ginum-navy);
   text-decoration: none;
   transition: color 0.2s;
 }
@@ -247,7 +247,7 @@
 .gl-btn {
   width: 100%;
   height: 48px;
-  background: #1A335A;
+  background: var(--ginum-navy);
   color: #ffffff;
   border: none;
   border-radius: 12px;
@@ -310,7 +310,7 @@
 
 .gl-signup-link {
   font-weight: 600;
-  color: #1A335A;
+  color: var(--ginum-navy);
   text-decoration: none;
 }
 
@@ -449,7 +449,7 @@
 }
 .gl-mock-nav-item.active {
   background: rgba(26, 51, 90, 0.08);
-  color: #1A335A;
+  color: var(--ginum-navy);
 }
 .gl-skeleton-icon {
   width: 12px;
@@ -459,7 +459,7 @@
   display: inline-block;
 }
 .gl-mock-nav-item.active .gl-skeleton-icon {
-  background: #1A335A;
+  background: var(--ginum-navy);
 }
 .gl-mock-main {
   flex: 1;

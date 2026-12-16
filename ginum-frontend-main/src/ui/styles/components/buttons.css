@@ -1,0 +1,15 @@
+@layer components {
+  /* Buttons */
+  .gl-btn {
+    @apply inline-flex items-center justify-center w-auto h-10 px-4 md:px-5 rounded-ginum-control text-[14px] font-semibold transition-all duration-200 active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none;
+  }
+  .gl-btn-primary {
+    @apply bg-ginum-navy text-white shadow-sm hover:bg-ginum-navy-light hover:shadow-md border border-transparent focus:ring-4 focus:ring-ginum-blue/30;
+  }
+  .gl-btn-secondary {
+    @apply bg-white text-slate-700 border border-slate-200 shadow-sm hover:bg-slate-50 hover:border-slate-300;
+  }
+  .gl-btn-danger {
+    @apply bg-rose-500 text-white shadow-md shadow-rose-500/20 hover:bg-rose-600;
+  }
+}

@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import usePageTitle from "../../hooks/usePageTitle";
 import { Link } from "react-router-dom";
-import { FaEye, FaEyeSlash, FaShieldAlt, FaArrowRight, FaUser } from "react-icons/fa";
+import { FaEye, FaEyeSlash, FaShieldAlt, FaArrowRight, FaUser } from "../../ui/icons/react-icons-fa.js";
 import axios from "axios";
 import { apiUrl } from "../../utils/api";
 import BrandLogo from "../../components/common/BrandLogo";

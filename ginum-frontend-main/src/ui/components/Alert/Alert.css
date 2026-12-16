@@ -1,0 +1,6 @@
+.custom-alert {
+    font-size: 14px; /* Adjust font size */
+    background-color: #f8f9fa; /* Light background */
+    border: 1px solid #dee2e6; /* Add border */
+    box-shadow: var(--ginum-shadow-alert); /* Add shadow */
+  }

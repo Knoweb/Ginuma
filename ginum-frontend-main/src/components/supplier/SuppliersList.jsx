@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import PageHeader from "../common/PageHeader";
-import { FiTruck } from "react-icons/fi";
+import { FiTruck } from "../../ui/icons/react-icons-fi.js";
 import { apiUrl } from "../../utils/api";
 import Alert from "../../components/Alert/Alert";
 import {
@@ -16,7 +16,10 @@ import {
   FaSyncAlt,
   FaTrashAlt,
   FaTimes,
-} from "react-icons/fa";
+} from "../../ui/icons/react-icons-fa.js";
+import UiInput from "../../ui/components/Input/Input.jsx";
+import UiButton from "../../ui/components/Button/Button.jsx";
+
 
 const SuppliersList = () => {
   const [suppliers, setSuppliers] = useState([]);
@@ -384,7 +387,7 @@ const SuppliersList = () => {
             <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
               <div className="relative">
                 <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-base" />
-                <input
+                <UiInput
                   type="text"
                   placeholder="Search suppliers..."
                   value={searchTerm}
@@ -393,14 +396,14 @@ const SuppliersList = () => {
                 />
               </div>
 
-              <button
+              <UiButton
                 type="button"
                 onClick={handleAddSupplier}
                 className="gl-btn gl-btn-primary"
               >
                 <FaPlus className="mr-1.5" />
                 Add Supplier
-              </button>
+              </UiButton>
             </div>
           }
         />

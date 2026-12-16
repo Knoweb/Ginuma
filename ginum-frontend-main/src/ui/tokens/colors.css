@@ -1,0 +1,12 @@
+:root {
+
+  /* Official GINUM Brand Tokens (Manual Page 7) */
+  --ginum-navy: #1A335A;
+  --ginum-navy-dark: #122440;
+  --ginum-navy-light: #24467d;
+  --ginum-light-blue: #90C8EC;
+  --ginum-light-blue-soft: #c2e2f7;
+  --ginum-light-blue-tint: #f0f7fc;
+  --ginum-black: #000000;
+  --ginum-white: #FFFFFF;
+}

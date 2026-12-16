@@ -1,5 +1,5 @@
 import React from "react";
-import { FiX, FiFolder, FiHash, FiUser, FiCalendar, FiDollarSign } from "react-icons/fi";
+import { FiX, FiFolder, FiHash, FiUser, FiCalendar, FiDollarSign } from "../../ui/icons/react-icons-fi.js";
 
 const ViewProjectModal = ({ project, onClose }) => {
   const formatStatus = (status) => {

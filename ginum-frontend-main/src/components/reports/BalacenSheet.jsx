@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { FiPrinter, FiDownload, FiRefreshCw, FiCheckCircle, FiAlertTriangle, FiDollarSign, FiActivity,
   FiPieChart,
-} from "react-icons/fi";
+} from "../../ui/icons/react-icons-fi.js";
 import { apiUrl } from "../../utils/api";
 import PageHeader from "../common/PageHeader";
 
