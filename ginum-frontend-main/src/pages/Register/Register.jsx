@@ -394,7 +394,7 @@ const Register = () => {
                   <p style={{ fontSize: '0.875rem', color: '#64748b', marginTop: '0.25rem' }}>Enter core identity and contact details for your business.</p>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 2.5fr', gap: '2rem', marginBottom: '1.5rem' }}>
+                <div className="reg-organization-grid">
                   {/* Logo Upload Dropzone */}
                   <div>
                     <label className="reg-label">Company Logo</label>
@@ -446,7 +446,7 @@ const Register = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
+                <div className="reg-contact-grid">
                   <div>
                     <label className="reg-label">Primary Phone Number <span style={{ color: '#ef4444' }}>*</span></label>
                     <input type="text" name="phoneNo" value={formData.phoneNo} onChange={handleChange} placeholder="+1 234 567 8900" className="reg-input" />
@@ -458,7 +458,7 @@ const Register = () => {
                   </div>
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
+                <div className="reg-business-grid">
                   <div>
                     <label className="reg-label">Business Reg No. (BRN)</label>
                     <input type="text" name="registrationNo" value={formData.registrationNo} onChange={handleChange} placeholder="PV 12345" className="reg-input" />
@@ -561,7 +561,7 @@ const Register = () => {
                   {errors.email && <p style={{ color: '#ef4444', fontSize: '0.75rem', marginTop: '0.25rem' }}>{errors.email}</p>}
                 </div>
 
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', marginBottom: '1.5rem' }}>
+                <div className="reg-password-grid">
                   <div>
                     <label className="reg-label">Password <span style={{ color: '#ef4444' }}>*</span></label>
                     <div style={{ position: 'relative' }}>
@@ -601,7 +601,7 @@ const Register = () => {
             )}
 
             {/* Navigation Buttons */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '2.5rem', paddingTop: '2rem', borderTop: '1px solid #e2e8f0' }}>
+            <div className="reg-navigation">
               {currentStep > 1 ? (
                 <button type="button" onClick={handlePrev} className="reg-btn-secondary">
                   <FaArrowLeft /> Back

@@ -942,3 +942,27 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* MR-003: Admin login link alignment */
+@media (max-width: 480px) {
+  .gl-root .gl-signup-link[href="/login?portal=admin"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+  }
+
+  .gl-root .gl-signup-link[href="/login?portal=admin"] svg {
+    flex-shrink: 0;
+  }
+}
+
+
+/* MR-004: Login header visibility */
+@media (max-width: 860px) {
+  .gl-root .gl-left {
+    justify-content: flex-start;
+    justify-content: safe center;
+  }
+}
