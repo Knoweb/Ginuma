@@ -12,10 +12,14 @@ import {
   FiLayers,
   FiHash,
   FiX
-} from "react-icons/fi";
+} from "../../ui/icons/react-icons-fi.js";
 import Alert from "../../components/Alert/Alert";
 import { apiUrl } from "../../utils/api";
 import PageHeader from "../common/PageHeader";
+import UiButton from "../../ui/components/Button/Button.jsx";
+import UiCard from "../../ui/components/Card/Card.jsx";
+import UiTable from "../../ui/components/Table/Table.jsx";
+
 
 const AllAccounts = () => {
   const navigate = useNavigate();
@@ -259,19 +263,19 @@ const AllAccounts = () => {
               />
             </div>
 
-            <button
+            <UiButton
               type="button"
               onClick={() => navigate("/account/new")}
               className="gl-btn gl-btn-primary"
             >
               <FiPlus className="mr-1.5" /> Add Account
-            </button>
+            </UiButton>
           </div>
         }
       />
 
       {filteredAccounts.length === 0 ? (
-        <div className="gl-card p-12 text-center flex flex-col items-center justify-center min-h-[300px]">
+        <UiCard className="gl-card p-12 text-center flex flex-col items-center justify-center min-h-[300px]">
           <div className="h-16 w-16 rounded-2xl bg-indigo-50 flex items-center justify-center text-indigo-500 mb-4 shadow-sm border border-indigo-100/50 mx-auto">
             <FiCreditCard size={30} />
           </div>
@@ -289,11 +293,11 @@ const AllAccounts = () => {
           >
             <FiPlus /> Add New Account
           </button>
-        </div>
+        </UiCard>
       ) : (
         <div className="gl-table-container">
           <div className="overflow-x-auto">
-            <table className="gl-table">
+            <UiTable className="gl-table">
               <thead>
                 <tr>
                   <th>
@@ -392,7 +396,7 @@ const AllAccounts = () => {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </UiTable>
           </div>
           <div className="bg-gray-50 px-6 py-3 text-sm text-gray-600">
             Showing {filteredAccounts.length} of {accounts.length} accounts

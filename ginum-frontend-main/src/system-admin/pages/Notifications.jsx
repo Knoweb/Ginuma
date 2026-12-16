@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Bell, ClipboardList, Building2, CalendarClock, CalendarX, Ban, ArrowRight, CheckCheck, RefreshCw } from 'lucide-react';
+import { Bell, ClipboardList, Building2, CalendarClock, CalendarX, Ban, ArrowRight, CheckCheck, RefreshCw } from "../../ui/icons/lucide-react.js";
 
 const priorities = ['Action required', 'Important', 'Information'];
 const modules = ['Demo Requests', 'Company Requests', 'Companies', 'Users', 'Manage Items', 'Subscriptions'];

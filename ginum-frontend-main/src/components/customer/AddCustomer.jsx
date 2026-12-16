@@ -14,8 +14,8 @@ import {
   FiArrowLeft,
   FiUploadCloud,
   FiCopy,
-} from "react-icons/fi";
-import { FaSpinner } from "react-icons/fa";
+} from "../../ui/icons/react-icons-fi.js";
+import { FaSpinner } from "../../ui/icons/react-icons-fa.js";
 import Alert from "../Alert/Alert";
 import { apiUrl } from "../../utils/api";
 import PageHeader from "../../components/common/PageHeader";

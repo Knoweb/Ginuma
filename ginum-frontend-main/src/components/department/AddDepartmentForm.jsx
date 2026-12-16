@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { FaSpinner } from "react-icons/fa";
-import { FiGrid } from "react-icons/fi";
+import { FaSpinner } from "../../ui/icons/react-icons-fa.js";
+import { FiGrid } from "../../ui/icons/react-icons-fi.js";
 import { apiUrl } from "../../utils/api";
 import Alert from "../../components/Alert/Alert";
 

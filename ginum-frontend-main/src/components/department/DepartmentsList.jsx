@@ -11,7 +11,7 @@ import {
   FiPower,
   FiX,
   FiAlertCircle,
-} from "react-icons/fi";
+} from "../../ui/icons/react-icons-fi.js";
 import { apiUrl } from "../../utils/api";
 import Alert from "../../components/Alert/Alert";
 import AddDepartmentForm from "./AddDepartmentForm";

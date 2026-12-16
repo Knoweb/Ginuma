@@ -21,7 +21,7 @@ import {
   KeyRound,
   LogOut,
   ShieldPlus,
-} from 'lucide-react';
+} from "../ui/icons/lucide-react.js";
 
 import './index.css';
 import './App.css';
@@ -44,6 +44,8 @@ import ItemsPage from './pages/Items';
 import SubscriptionsPage from './pages/Subscriptions';
 import SystemActivitiesPage from './pages/SystemActivities';
 import NotificationsPage, { buildNotifications } from './pages/Notifications';
+import UiDialog from "../ui/components/Modal/Dialog.jsx";
+
 
 // Validate complete paginated lists before using them for dashboard totals.
 function validateListPage(result, page, priorPages, priorTotal) {
@@ -1058,7 +1060,7 @@ function App() {
       </aside>
 
       {/* Mobile navigation drawer: native dialog manages modal focus and backdrop. */}
-      <dialog
+      <UiDialog
         ref={mobileDrawerRef}
         id="ginum-mobile-navigation"
         className="ginum-mobile-drawer"
@@ -1098,7 +1100,7 @@ function App() {
           </nav>
           <SidebarAccount onChangePassword={() => handleMobileNavigation('Change Password')} canManageAdmins={canManageAdmins} manageAdminsActive={activePage === 'Manage Administrators'} onManageAdmins={() => handleMobileNavigation('Manage Administrators')} />
         </div>
-      </dialog>
+      </UiDialog>
 
       {/* Main Content */}
       <div className="main-content">

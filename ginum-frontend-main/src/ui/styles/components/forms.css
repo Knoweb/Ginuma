@@ -1,0 +1,12 @@
+@layer components {
+  /* Inputs & Forms */
+  .gl-label {
+    @apply block text-[13px] font-semibold text-slate-700 mb-1.5;
+  }
+  .gl-input {
+    @apply w-full h-11 bg-slate-50 border border-slate-200 rounded-ginum-control px-4 text-[14px] text-slate-800 transition-all duration-200 focus:outline-none focus:bg-white focus:border-ginum-navy focus:ring-4 focus:ring-ginum-blue/20 hover:border-slate-300;
+  }
+  .gl-input-error {
+    @apply border-rose-300 focus:border-rose-500 focus:ring-rose-500/10;
+  }
+}

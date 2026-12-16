@@ -1,0 +1,36 @@
+/* Explicit override for page header actions layout */
+.gl-page-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  flex-wrap: wrap !important;
+  gap: var(--ginum-action-gap) !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+.gl-page-actions > * {
+  width: auto !important;
+  flex: 0 0 auto !important;
+}
+
+.gl-page-actions button,
+.gl-page-actions a,
+.gl-page-actions .gl-btn {
+  width: auto !important;
+  min-width: 0 !important;
+  flex: 0 0 auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  height: var(--ginum-action-height) !important;
+  padding: 0 var(--ginum-action-padding) !important;
+}
+
+@media (max-width: 767px) {
+  .gl-page-actions {
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+}

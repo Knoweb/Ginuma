@@ -13,8 +13,8 @@ import {
   FaBook,
   FaQuoteRight,
   FaUniversity,
-} from "react-icons/fa";
-import { RiContractLeftFill } from "react-icons/ri";
+} from "../ui/icons/react-icons-fa.js";
+import { RiContractLeftFill } from "../ui/icons/react-icons-ri.js";
 
 export const navItems = [
   {

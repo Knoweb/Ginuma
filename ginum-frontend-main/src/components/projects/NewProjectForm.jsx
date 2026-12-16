@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { FaPlusCircle, FaTimes, FaSpinner } from "react-icons/fa";
-import { FiFolder, FiUser, FiCalendar, FiHash, FiFlag } from "react-icons/fi";
+import { FaPlusCircle, FaTimes, FaSpinner } from "../../ui/icons/react-icons-fa.js";
+import { FiFolder, FiUser, FiCalendar, FiHash, FiFlag } from "../../ui/icons/react-icons-fi.js";
 import AddCustomerForm from "../customer/AddCustomer";
 import { apiUrl } from "../../utils/api";
 import Alert from "../Alert/Alert";

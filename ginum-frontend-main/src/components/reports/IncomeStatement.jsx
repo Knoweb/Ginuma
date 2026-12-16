@@ -3,7 +3,7 @@ import { FiPrinter, FiDownload, FiRefreshCw, FiCalendar, FiDollarSign,  FiTrendi
   FiPercent,
   FiFileText,
   FiPieChart,
-} from "react-icons/fi";
+} from "../../ui/icons/react-icons-fi.js";
 import { apiUrl } from "../../utils/api";
 import PageHeader from "../common/PageHeader";
 

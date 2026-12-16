@@ -1,5 +1,5 @@
 import React from "react";
-import { CheckCircle, AlertCircle, X } from "lucide-react";
+import { CheckCircle, AlertCircle, X } from "../../ui/icons/lucide-react.js";
 
 export const Toast = ({ toast, onClose }) => {
   if (!toast.show) return null;

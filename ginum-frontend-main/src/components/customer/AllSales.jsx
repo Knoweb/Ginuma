@@ -7,11 +7,13 @@ import {
   FaTimes,
   FaSpinner,
   FaFileInvoiceDollar,
-} from "react-icons/fa";
-import { FiFileText, FiPlus, FiSearch } from "react-icons/fi";
+} from "../../ui/icons/react-icons-fa.js";
+import { FiFileText, FiPlus, FiSearch } from "../../ui/icons/react-icons-fi.js";
 
 import { apiUrl as API_BASE_URL } from "../../utils/api";
 import PageHeader from "../common/PageHeader";
+import UiBadge from "../../ui/components/Badge/Badge.jsx";
+
 
 function AllSales() {
   const navigate = useNavigate();
@@ -316,9 +318,9 @@ function AllSales() {
                         </td>
 
                         <td>
-                          <span className="gl-badge gl-badge-info">
+                          <UiBadge className="gl-badge gl-badge-info">
                             {formatText(order.salesType)}
-                          </span>
+                          </UiBadge>
                         </td>
 
                         <td className="text-right font-extrabold text-slate-800">

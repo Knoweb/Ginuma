@@ -5,7 +5,7 @@ import {
   CheckCircle2, ShieldCheck, Cloud, Zap, FileText, TrendingUp, Clock,
   FolderOpen, Scale, Box, Globe, Grid, Facebook, Twitter, Linkedin, Bell, Menu, X,
   Lock, Network
-} from 'lucide-react';
+} from "../../ui/icons/lucide-react.js";
 import BrandLogo from '../../components/common/BrandLogo';
 import './LandingPage.css';
 

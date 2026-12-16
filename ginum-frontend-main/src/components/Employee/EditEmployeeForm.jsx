@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { FaPlusCircle, FaTimes, FaUsers, FaSpinner } from "react-icons/fa";
+import { FaPlusCircle, FaTimes, FaUsers, FaSpinner } from "../../ui/icons/react-icons-fa.js";
 import AddDepartmentForm from "../department/AddDepartmentForm";
 import AddDesignationForm from "../department/AddDesignationForm";
 import { apiUrl } from "../../utils/api";

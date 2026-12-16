@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { FiBriefcase } from "react-icons/fi";
+import { FiBriefcase } from "../../ui/icons/react-icons-fi.js";
 import PageHeader from "../common/PageHeader";
 
 const AllCompanies = () => {

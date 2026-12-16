@@ -1,5 +1,5 @@
 import React from "react";
-import { FiMenu } from "react-icons/fi";
+import { FiMenu } from "../../ui/icons/react-icons-fi.js";
 
 const SuperAdminTopBar = ({ onToggle }) => {
   return (

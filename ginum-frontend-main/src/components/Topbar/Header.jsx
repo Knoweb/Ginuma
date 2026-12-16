@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate, Link } from "react-router-dom";
-import { FaBell, FaBars, FaUser, FaCog, FaSignOutAlt, FaCheckCircle, FaExclamationTriangle } from "react-icons/fa";
+import { FaBell, FaBars, FaUser, FaCog, FaSignOutAlt, FaCheckCircle, FaExclamationTriangle } from "../../ui/icons/react-icons-fa.js";
 import PropTypes from "prop-types";
 import api, { apiUrl } from "../../utils/api";
 

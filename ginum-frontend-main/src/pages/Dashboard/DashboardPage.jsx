@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Line, Bar, Pie, Doughnut, Radar } from "react-chartjs-2";
 import { Chart as ChartJS } from "chart.js/auto";
-import { FiRefreshCw, FiPieChart } from "react-icons/fi";
+import { FiRefreshCw, FiPieChart } from "../../ui/icons/react-icons-fi.js";
 import { apiUrl } from "../../utils/api";
 import PageHeader from "../../components/common/PageHeader";
 

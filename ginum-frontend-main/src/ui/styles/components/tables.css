@@ -1,0 +1,21 @@
+@layer components {
+  /* Tables */
+  .gl-table-container {
+    @apply w-full overflow-x-auto rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+  .gl-table {
+    @apply w-full text-left text-sm text-slate-600 whitespace-nowrap;
+  }
+  .gl-table th {
+    @apply px-4 py-3 bg-slate-50 font-bold text-slate-700 uppercase tracking-wider text-[10px] border-b border-slate-200;
+  }
+  .gl-table td {
+    @apply px-4 py-3 border-b border-slate-100 transition-colors;
+  }
+  .gl-table tbody tr:hover td {
+    @apply bg-slate-50/80;
+  }
+  .gl-table tbody tr:last-child td {
+    @apply border-b-0;
+  }
+}

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Search, Plus, RefreshCw } from "lucide-react";
+import { Search, Plus, RefreshCw } from "../../ui/icons/lucide-react.js";
 
 import InventoryTable from "./InventoryTable";
 import {
@@ -8,7 +8,7 @@ import {
   StockModal,
   DeleteItemModal,
 } from "./InventoryModals";
-import { FiBox, FiPlus } from "react-icons/fi";
+import { FiBox, FiPlus } from "../../ui/icons/react-icons-fi.js";
 import { apiUrl as API_BASE_URL } from "../../utils/api";
 import PageHeader from "../common/PageHeader";
 

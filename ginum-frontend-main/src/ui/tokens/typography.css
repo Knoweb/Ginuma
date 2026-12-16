@@ -1,0 +1,5 @@
+:root {
+  /* Typography (Manual Pages 8-9) */
+  --font-heading: 'Arvo', Georgia, serif;
+  --font-body: 'Helvetica Neue', Helvetica, Arial, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

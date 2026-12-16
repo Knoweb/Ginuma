@@ -1,5 +1,5 @@
 import React from "react";
-import { FiUsers } from "react-icons/fi";
+import { FiUsers } from "../../ui/icons/react-icons-fi.js";
 import PageHeader from "../common/PageHeader";
 
 const CompanyRequests = () => {

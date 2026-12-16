@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
-import { FaTimes, FaSpinner } from "react-icons/fa";
-import { FiArrowLeft, FiPlusCircle, FiTrash2, FiRefreshCw } from "react-icons/fi";
-import { MdSwapHoriz } from "react-icons/md";
+import { FaTimes, FaSpinner } from "../../ui/icons/react-icons-fa.js";
+import { FiArrowLeft, FiPlusCircle, FiTrash2, FiRefreshCw } from "../../ui/icons/react-icons-fi.js";
+import { MdSwapHoriz } from "../../ui/icons/react-icons-md.js";
 import { useNavigate } from "react-router-dom";
 import AddAccountForm from "../account/AddAccountForm";
 import NewProjectForm from "../projects/NewProjectForm";

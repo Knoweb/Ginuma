@@ -1,5 +1,5 @@
 import React from "react";
-import { FiGrid } from "react-icons/fi";
+import { FiGrid } from "../../ui/icons/react-icons-fi.js";
 import PageHeader from "../common/PageHeader";
 
 const Dashboard = () => {

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Search, Check, X, Undo2, Eye } from 'lucide-react';
+import { Search, Check, X, Undo2, Eye } from "../../ui/icons/lucide-react.js";
+import UiDialog from "../../ui/components/Modal/Dialog.jsx";
+
 
 export default function CompanyRequests({ requests, onReview, loading, loadError, saving, onRefresh, approvalRequired }) {
   const [selectedId, setSelectedId] = useState(null);
@@ -138,7 +140,7 @@ export default function CompanyRequests({ requests, onReview, loading, loadError
           {details.reviewedAt && <p><strong>Last reviewed:</strong> {new Date(details.reviewedAt).toLocaleString()}</p>}
           <button type="button" className="cancel-btn" onClick={() => setSelectedId(null)}>Close Details</button>
         </div>}
-        <dialog
+        <UiDialog
           ref={dialogRef}
           className="ginum-company-decision-dialog"
           aria-labelledby="company-decision-title"
@@ -173,7 +175,7 @@ export default function CompanyRequests({ requests, onReview, loading, loadError
               </div>
             </form>
           )}
-        </dialog>
+        </UiDialog>
         <style>{`
           .ginum-company-decision-dialog {
             position: fixed; inset: 0; margin: auto; padding: 24px;

@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Search, Check, X, Undo2 } from 'lucide-react';
+import { Search, Check, X, Undo2 } from "../../ui/icons/lucide-react.js";
+import UiDialog from "../../ui/components/Modal/Dialog.jsx";
+
 
 export default function DemoRequests({ requests, onReview, loading, loadError, saving, onRefresh }) {
   const [search, setSearch] = useState('');
@@ -119,7 +121,7 @@ export default function DemoRequests({ requests, onReview, loading, loadError, s
             </tbody>
           </table>
         </div>
-        <dialog
+        <UiDialog
           ref={dialogRef}
           className="ginum-demo-decision-dialog"
           aria-labelledby="demo-decision-title"
@@ -154,7 +156,7 @@ export default function DemoRequests({ requests, onReview, loading, loadError, s
               </div>
             </form>
           )}
-        </dialog>
+        </UiDialog>
         <style>{`
           .ginum-demo-decision-dialog {
             position: fixed; inset: 0; margin: auto; padding: 24px;
